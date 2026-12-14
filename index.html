@@ -183,6 +183,12 @@
     .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
     .product-card:hover .product-img img { transform: scale(1.06); }
     .product-body { padding: 18px 18px 20px; }
+    .product-placeholder { width:100%; height:100%; min-height:150px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; color:var(--green); background:linear-gradient(135deg,var(--cream),var(--cream-dk)); letter-spacing:.12em; font-family:'Playfair Display',serif; font-weight:700; }
+    .product-placeholder small { font:600 11px Arial,sans-serif; letter-spacing:.04em; color:var(--text-lt); }
+    .product-variant-label { display:block; font-size:12px; color:var(--text-lt); margin:8px 0 5px; }
+    .product-variant { width:100%; padding:9px 10px; border:1px solid var(--cream-dk); border-radius:8px; background:var(--white); color:var(--text); }
+    .omenu-placeholder { width:54px; height:54px; flex:0 0 54px; display:grid; place-items:center; border-radius:8px; background:var(--cream-dk); color:var(--green); font-weight:700; }
+
     .product-category { font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
     .product-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
     .product-desc { font-size: 13px; color: var(--text-lt); line-height: 1.6; margin-bottom: 14px; }
@@ -385,7 +391,6 @@
     <a class="nav-logo" href="#hero" aria-label="SA.TOEAN">SA.TOEAN</a>
     <ul class="nav-links" role="list">
       <li><a href="#catalog">Menu</a></li>
-      <li><a href="#packages">Paket</a></li>
       <li><a href="#howto">Cara Saji</a></li>
       <li><a href="#order">Order</a></li>
     </ul>
@@ -494,7 +499,7 @@
     <div class="catalog-header fade-in">
       <p class="section-label">Produk Kami</p>
       <h2>Macam Rasa SA.TOEAN</h2>
-      <p>Pilih lauk favoritmu - semua siap menemani nasi hangatmu.</p>
+      <p>Pilih makanan favorit atau minuman yang dibuat berdasarkan pesanan.</p>
     </div>
 
     <div class="catalog-tabs" role="tablist">
@@ -502,239 +507,275 @@
       <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('protein', this)">Protein</button>
       <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('sayur', this)">Sayur</button>
       <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('sambal', this)">Sambal</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('coffee', this)">Coffee</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('tea', this)">Tea</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('matcha', this)">Matcha</button>
     </div>
-
     <div class="products-grid" id="productsGrid" role="list">
-
-      <article class="product-card fade-in" data-category="protein" role="listitem">
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-001" role="listitem">
         <div class="product-img"><img src="img/ayam-taichan.png" alt="Ayam Taichan SA.TOEAN" loading="lazy" /></div>
         <div class="product-body">
-          <p class="product-category">Protein</p>
+          <p class="product-category">Protein · Ready Stock</p>
           <h3 class="product-name">Ayam Taichan</h3>
           <p class="product-desc">Kapan lagi bisa makan sate taichan sepraktis ini.</p>
           <div class="product-footer">
             <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('ayam_taichan')" aria-label="Pesan Ayam Taichan">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('ayam_taichan')" aria-label="Pesan Ayam Taichan">Pesan</a>
           </div>
         </div>
       </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.05s">
-        <div class="product-img"><img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Tongkol Sambal Matah</h3>
-          <p class="product-desc">Gurih cakalang, segar pedasnya matah, bikin nambah nasi!</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('tongkol_sambal_matah')" aria-label="Pesan Tongkol Sambal Matah">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.1s">
-        <div class="product-img"><img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Oseng Bawang Teri Medan</h3>
-          <p class="product-desc">Yang lagi viral di kalangan pecinta bawang, siap nagih!</p>
-          <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('oseng_bawang_teri_medan')" aria-label="Pesan Oseng Bawang Teri Medan">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.15s">
-        <div class="product-img"><img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Cumi Asin Lombok Ijo</h3>
-          <p class="product-desc">Klasik but legend. Apa sih yang nggak cocok sama lombok ijo?</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('cumi_asin_lombok_ijo')" aria-label="Pesan Cumi Asin Lombok Ijo">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.2s">
-        <div class="product-img"><img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Sate Lilit Ayam <small style="font-size:.8em;color:var(--text-lt)">(3 pcs)</small></h3>
-          <p class="product-desc">Tusuknya aja pakai sereh, kebayang nggak wangi dan gurihnya?</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('sate_lilit_ayam')" aria-label="Pesan Sate Lilit Ayam">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.25s">
-        <div class="product-img"><img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Teri Kacang SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Kering Tempe Teri Kacang</h3>
-          <p class="product-desc">Ini sih sudah tidak perlu diragukan lagi.</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('kering_tempe_teri_kacang')" aria-label="Pesan Kering Tempe Teri Kacang">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- SAYUR -->
-      <article class="product-card fade-in" data-category="sayur" role="listitem" style="transition-delay:.3s">
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-002" role="listitem">
         <div class="product-img"><img src="img/cah-tauge-kulit-ayam.png" alt="Cah Tauge Kulit Ayam SA.TOEAN" loading="lazy" /></div>
         <div class="product-body">
-          <p class="product-category">Sayur</p>
+          <p class="product-category">Protein · Ready Stock</p>
           <h3 class="product-name">Cah Tauge Kulit Ayam</h3>
-          <p class="product-desc">Simple tapi combo maut buat nasi.</p>
+          <p class="product-desc">80g · Siap dipesan.</p>
           <div class="product-footer">
             <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('cah_tauge_kulit_ayam')" aria-label="Pesan Cah Tauge Kulit Ayam">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('cah_tauge_kulit_ayam')" aria-label="Pesan Cah Tauge Kulit Ayam">Pesan</a>
           </div>
         </div>
       </article>
-
-      <article class="product-card fade-in" data-category="sayur" role="listitem" style="transition-delay:.35s">
-        <div class="product-img"><img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam SA.TOEAN" loading="lazy" /></div>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-003" role="listitem">
+        <div class="product-img"><img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo SA.TOEAN" loading="lazy" /></div>
         <div class="product-body">
-          <p class="product-category">Sayur</p>
-          <h3 class="product-name">Tumis Brokoli Ayam</h3>
-          <p class="product-desc">Biar ada varian ijo-ijonya.</p>
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Cumi Asin Lombok Ijo</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
           <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('tumis_brokoli_ayam')" aria-label="Pesan Tumis Brokoli Ayam">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
+            <span class="product-price">Rp18.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('cumi_asin_lombok_ijo')" aria-label="Pesan Cumi Asin Lombok Ijo">Pesan</a>
           </div>
         </div>
       </article>
-
-      <article class="product-card fade-in" data-category="sayur" role="listitem" style="transition-delay:.4s">
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-004" role="listitem">
+        <div class="product-img"><img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Kacang Teri SA.TOEAN" loading="lazy" /></div>
+        <div class="product-body">
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Kering Tempe Kacang Teri</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp18.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('kering_tempe_kacang_teri')" aria-label="Pesan Kering Tempe Kacang Teri">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-005" role="listitem">
+        <div class="product-img"><img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan SA.TOEAN" loading="lazy" /></div>
+        <div class="product-body">
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Oseng Bawang Teri Medan</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp16.500</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('oseng_bawang_teri_medan')" aria-label="Pesan Oseng Bawang Teri Medan">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-006" role="listitem">
         <div class="product-img"><img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur SA.TOEAN" loading="lazy" /></div>
         <div class="product-body">
-          <p class="product-category">Sayur</p>
+          <p class="product-category">Protein · Ready Stock</p>
           <h3 class="product-name">Pepes Telur Jamur</h3>
-          <p class="product-desc">Telur dan jamur dikukus menggunakan daun pisang.</p>
+          <p class="product-desc">80g · Siap dipesan.</p>
           <div class="product-footer">
             <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('pepes_telur_jamur')" aria-label="Pesan Pepes Telur Jamur">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('pepes_telur_jamur')" aria-label="Pesan Pepes Telur Jamur">Pesan</a>
           </div>
         </div>
       </article>
-
-      <!-- SAMBAL -->
-      <article class="product-card fade-in" data-category="sambal" role="listitem" style="transition-delay:.45s">
-        <div class="product-img"><img src="img/sambal-matah.png" alt="Sambal Matah SA.TOEAN" loading="lazy" /></div>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-007" role="listitem">
+        <div class="product-img"><img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam SA.TOEAN" loading="lazy" /></div>
         <div class="product-body">
-          <p class="product-category">Sambal</p>
-          <h3 class="product-name">Sambal Matah</h3>
-          <p class="product-desc">Segarnya bawang, daun jeruk, serai, dan cabai, bikin setiap suapan makin seru!</p>
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Sate Lilit Ayam</h3>
+          <p class="product-desc">80g · 3 pcs · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp18.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('sate_lilit_ayam')" aria-label="Pesan Sate Lilit Ayam">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-008" role="listitem">
+        <div class="product-img"><img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah SA.TOEAN" loading="lazy" /></div>
+        <div class="product-body">
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Tongkol Sambal Matah</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp18.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('tongkol_sambal_matah')" aria-label="Pesan Tongkol Sambal Matah">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-009" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Foto produk menyusul</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Tumis Bakso Jamur</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp18.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('tumis_bakso_jamur')" aria-label="Pesan Tumis Bakso Jamur">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="protein" data-product-id="ST-FD-010" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Foto produk menyusul</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Protein · Ready Stock</p>
+          <h3 class="product-name">Ayam Kukus Jahe</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp18.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('ayam_kukus_jahe')" aria-label="Pesan Ayam Kukus Jahe">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="sayur" data-product-id="ST-FD-011" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Foto produk menyusul</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Sayur · Ready Stock</p>
+          <h3 class="product-name">Dimsum Sawi Putih</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp16.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('dimsum_sawi_putih')" aria-label="Pesan Dimsum Sawi Putih">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="sayur" data-product-id="ST-FD-012" role="listitem">
+        <div class="product-img"><img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam SA.TOEAN" loading="lazy" /></div>
+        <div class="product-body">
+          <p class="product-category">Sayur · Ready Stock</p>
+          <h3 class="product-name">Tumis Brokoli Ayam</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp16.500</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('tumis_brokoli_ayam')" aria-label="Pesan Tumis Brokoli Ayam">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="sayur" data-product-id="ST-FD-013" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Foto produk menyusul</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Sayur · Ready Stock</p>
+          <h3 class="product-name">Tumis Jagung Pakcoy</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp11.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('tumis_jagung_pakcoy')" aria-label="Pesan Tumis Jagung Pakcoy">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="sayur" data-product-id="ST-FD-014" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Foto produk menyusul</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Sayur · Ready Stock</p>
+          <h3 class="product-name">Tumis Jamur Wortel</h3>
+          <p class="product-desc">80g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp12.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('tumis_jamur_wortel')" aria-label="Pesan Tumis Jamur Wortel">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="sambal" data-product-id="ST-FD-015" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Foto produk menyusul</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Sambal · Ready Stock</p>
+          <h3 class="product-name">Sambal Bawang</h3>
+          <p class="product-desc">40g · Siap dipesan.</p>
           <div class="product-footer">
             <span class="product-price">Rp4.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('sambal_matah')" aria-label="Pesan Sambal Matah">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('sambal_bawang')" aria-label="Pesan Sambal Bawang">Pesan</a>
           </div>
         </div>
       </article>
+<article class="product-card fade-in" data-category="sambal" data-product-id="ST-FD-016" role="listitem">
+        <div class="product-img"><img src="img/sambal-matah.png" alt="Sambal Matah SA.TOEAN" loading="lazy" /></div>
+        <div class="product-body">
+          <p class="product-category">Sambal · Ready Stock</p>
+          <h3 class="product-name">Sambal Matah</h3>
+          <p class="product-desc">40g · Siap dipesan.</p>
+          <div class="product-footer">
+            <span class="product-price">Rp4.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderItem('sambal_matah')" aria-label="Pesan Sambal Matah">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="coffee" data-product-id="ST-BV-001" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Minuman · On PO</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Coffee · On PO</p>
+          <h3 class="product-name">Americano</h3>
+          <p class="product-desc">Dibuat berdasarkan pesanan. Pilih ukuran sesuai kebutuhan.</p>
+          <label class="product-variant-label" for="variant-ST-BV-001">Pilih ukuran</label>
+          <select class="product-variant" id="variant-ST-BV-001"><option value="150ml" data-price="10000">150ml · Rp10.000</option><option value="200ml" data-price="15000">200ml · Rp15.000</option><option value="500ml" data-price="50000">500ml · Rp50.000</option><option value="1000ml" data-price="80000">1000ml · Rp80.000</option></select>
+          <div class="product-footer" style="margin-top:12px">
+            <span class="product-price">Rp10.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderBeverage('ST-BV-001', this)" aria-label="Pesan Americano">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="coffee" data-product-id="ST-BV-002" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Minuman · On PO</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Coffee · On PO</p>
+          <h3 class="product-name">Latte Aren</h3>
+          <p class="product-desc">Dibuat berdasarkan pesanan. Pilih ukuran sesuai kebutuhan.</p>
+          <label class="product-variant-label" for="variant-ST-BV-002">Pilih ukuran</label>
+          <select class="product-variant" id="variant-ST-BV-002"><option value="150ml" data-price="10000">150ml · Rp10.000</option><option value="200ml" data-price="15000">200ml · Rp15.000</option><option value="500ml" data-price="50000">500ml · Rp50.000</option><option value="1000ml" data-price="80000">1000ml · Rp80.000</option></select>
+          <div class="product-footer" style="margin-top:12px">
+            <span class="product-price">Rp10.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderBeverage('ST-BV-002', this)" aria-label="Pesan Latte Aren">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="coffee" data-product-id="ST-BV-003" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Minuman · On PO</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Coffee · On PO</p>
+          <h3 class="product-name">Latte Pistachio</h3>
+          <p class="product-desc">Dibuat berdasarkan pesanan. Pilih ukuran sesuai kebutuhan.</p>
+          <label class="product-variant-label" for="variant-ST-BV-003">Pilih ukuran</label>
+          <select class="product-variant" id="variant-ST-BV-003"><option value="150ml" data-price="10000">150ml · Rp10.000</option><option value="200ml" data-price="15000">200ml · Rp15.000</option><option value="500ml" data-price="50000">500ml · Rp50.000</option><option value="1000ml" data-price="80000">1000ml · Rp80.000</option></select>
+          <div class="product-footer" style="margin-top:12px">
+            <span class="product-price">Rp10.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderBeverage('ST-BV-003', this)" aria-label="Pesan Latte Pistachio">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="tea" data-product-id="ST-BV-004" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Minuman · On PO</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Tea · On PO</p>
+          <h3 class="product-name">Roasted Milk Tea</h3>
+          <p class="product-desc">Dibuat berdasarkan pesanan. Pilih ukuran sesuai kebutuhan.</p>
+          <label class="product-variant-label" for="variant-ST-BV-004">Pilih ukuran</label>
+          <select class="product-variant" id="variant-ST-BV-004"><option value="150ml" data-price="10000">150ml · Rp10.000</option><option value="250ml" data-price="15000">250ml · Rp15.000</option><option value="500ml" data-price="50000">500ml · Rp50.000</option><option value="1000ml" data-price="80000">1000ml · Rp80.000</option></select>
+          <div class="product-footer" style="margin-top:12px">
+            <span class="product-price">Rp10.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderBeverage('ST-BV-004', this)" aria-label="Pesan Roasted Milk Tea">Pesan</a>
+          </div>
+        </div>
+      </article>
+<article class="product-card fade-in" data-category="matcha" data-product-id="ST-BV-005" role="listitem">
+        <div class="product-img"><div class="product-placeholder"><span>SA.TOEAN</span><small>Minuman · On PO</small></div></div>
+        <div class="product-body">
+          <p class="product-category">Matcha · On PO</p>
+          <h3 class="product-name">Matcha Latte</h3>
+          <p class="product-desc">Dibuat berdasarkan pesanan. Pilih ukuran sesuai kebutuhan.</p>
+          <label class="product-variant-label" for="variant-ST-BV-005">Pilih ukuran</label>
+          <select class="product-variant" id="variant-ST-BV-005"><option value="150ml" data-price="10000">150ml · Rp10.000</option><option value="250ml" data-price="15000">250ml · Rp15.000</option><option value="500ml" data-price="50000">500ml · Rp50.000</option><option value="1000ml" data-price="80000">1000ml · Rp80.000</option></select>
+          <div class="product-footer" style="margin-top:12px">
+            <span class="product-price">Rp10.000</span>
+            <a class="btn-order-sm" href="#order" onclick="orderBeverage('ST-BV-005', this)" aria-label="Pesan Matcha Latte">Pesan</a>
+          </div>
+        </div>
+      </article>
+    </div><!-- /products-grid -->
 
-      </div><!-- /products-grid -->
-<section id="packages">
-  <div class="container">
-    <div class="pkg-header fade-in">
-      <p class="section-label" style="color:rgba(196,149,106,.9)">Paket Hemat</p>
-      <h2>PAKET BERSA.TOE</h2>
-      <p class="sub">Sudah pasti lebih hemat!</p>
-      <p>Protein dan sayur Bersa.toe. Mereka berdua sebenarnya ditakdirkan untuk berada di atas satoe piring yang sama.</p>
-    </div>
-
-    <div class="packages-grid">
-      <!-- BERSA.TOE A -->
-      <div class="pkg-card pkg-card-a fade-in" style="transition-delay:.05s">
-        <p class="pkg-name">BERSA.TOE A</p>
-        <p class="pkg-isi">9 menu Bersa.toe - cobain semuanya!</p>
-        <div class="pkg-price-wrap">
-          <p class="pkg-price-normal">Rp155.000</p>
-          <p class="pkg-price-promo">Rp145.000</p>
-        </div>
-        <div class="pkg-bonus">
-          &#127873; FREE THERMAL BAG<br><span style="font-size:10px;opacity:.8">selama persediaan masih ada</span>
-        </div>
-        <a class="btn-pkg" href="#order" onclick="orderItem('paket_a')" aria-label="Order Paket A">ORDER PAKET A</a>
-      </div>
-
-      <!-- BERSA.TOE B -->
-      <div class="pkg-card pkg-card-b fade-in" style="transition-delay:.1s">
-        <p class="pkg-name">BERSA.TOE B</p>
-        <p class="pkg-isi">3 Protein + 2 Sayur</p>
-        <div class="pkg-price-wrap">
-          <p class="pkg-price-normal">Rp87.000</p>
-          <p class="pkg-price-promo">Rp80.000</p>
-        </div>
-        <div class="pkg-recs">
-          <p class="pkg-recs-label">Rekomendasi Rasa</p>
-          <ul>
-            <li>Oseng Bawang Teri Medan</li>
-            <li>Cumi Asin Lombok Ijo</li>
-            <li>Ayam Taichan</li>
-            <li>Tumis Brokoli Ayam</li>
-            <li>Pepes Telur Jamur</li>
-          </ul>
-        </div>
-        <a class="btn-pkg" href="#order" onclick="orderItem('paket_b')" aria-label="Order Paket B">ORDER PAKET B</a>
-      </div>
-
-      <!-- BERSA.TOE C -->
-      <div class="pkg-card pkg-card-c fade-in" style="transition-delay:.15s">
-        <p class="pkg-name">BERSA.TOE C</p>
-        <p class="pkg-isi">2 Protein + 1 Sayur</p>
-        <div class="pkg-price-wrap">
-          <p class="pkg-price-normal">Rp53.000</p>
-          <p class="pkg-price-promo">Rp50.000</p>
-        </div>
-        <div class="pkg-recs">
-          <p class="pkg-recs-label">Rekomendasi Rasa</p>
-          <ul>
-            <li>Sate Lilit Ayam</li>
-            <li>Tongkol Sambal Matah</li>
-            <li>Cah Tauge Kulit Ayam</li>
-          </ul>
-        </div>
-        <a class="btn-pkg" href="#order" onclick="orderItem('paket_c')" aria-label="Order Paket C">ORDER PAKET C</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- WHY -->
 <section id="why">
@@ -905,108 +946,192 @@
         <div id="ongkirResult" style="display:none;margin-top:16px;"></div>
       </div>
 
-      <!-- MENU SATUAN -->
+      <!-- MENU MASTER PRODUK -->
       <div class="oform-section">
-        <h3 class="oform-title">Pilih Menu Satuan</h3>
-        <p class="oform-sub">Atur jumlah yang kamu inginkan</p>
+        <h3 class="oform-title">Pilih Menu</h3>
+        <p class="oform-sub">Pilih jumlah produk makanan dan minuman yang ingin dipesan.</p>
         <div class="omenu-grid">
-
-          <div class="omenu-item" data-price="16500" data-key="ayam_taichan" data-label="Ayam Taichan">
-            <img src="img/ayam-taichan.png" alt="Ayam Taichan" />
-            <div class="omenu-info"><span class="omenu-name">Ayam Taichan</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="16500" data-key="ayam_taichan" data-label="Ayam Taichan (80g)">
+            <img src="img/ayam-taichan.png" alt="Ayam Taichan (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Ayam Taichan (80g)</span><span class="omenu-price">Rp16.500</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Ayam Taichan (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Ayam Taichan (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="18000" data-key="tongkol_sambal_matah" data-label="Tongkol Sambal Matah">
-            <img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah" />
-            <div class="omenu-info"><span class="omenu-name">Tongkol Sambal Matah</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="16500" data-key="cah_tauge_kulit_ayam" data-label="Cah Tauge Kulit Ayam (80g)">
+            <img src="img/cah-tauge-kulit-ayam.png" alt="Cah Tauge Kulit Ayam (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Cah Tauge Kulit Ayam (80g)</span><span class="omenu-price">Rp16.500</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Cah Tauge Kulit Ayam (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Cah Tauge Kulit Ayam (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="16500" data-key="oseng_bawang_teri_medan" data-label="Oseng Bawang Teri Medan">
-            <img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan" />
-            <div class="omenu-info"><span class="omenu-name">Oseng Bawang Teri Medan</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="18000" data-key="cumi_asin_lombok_ijo" data-label="Cumi Asin Lombok Ijo (80g)">
+            <img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Cumi Asin Lombok Ijo (80g)</span><span class="omenu-price">Rp18.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Cumi Asin Lombok Ijo (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Cumi Asin Lombok Ijo (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="18000" data-key="cumi_asin_lombok_ijo" data-label="Cumi Asin Lombok Ijo">
-            <img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo" />
-            <div class="omenu-info"><span class="omenu-name">Cumi Asin Lombok Ijo</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="18000" data-key="kering_tempe_kacang_teri" data-label="Kering Tempe Kacang Teri (80g)">
+            <img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Kacang Teri (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Kering Tempe Kacang Teri (80g)</span><span class="omenu-price">Rp18.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Kering Tempe Kacang Teri (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Kering Tempe Kacang Teri (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="18000" data-key="sate_lilit_ayam" data-label="Sate Lilit Ayam (3 pcs)">
-            <img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam" />
-            <div class="omenu-info"><span class="omenu-name">Sate Lilit Ayam (3 pcs)</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="16500" data-key="oseng_bawang_teri_medan" data-label="Oseng Bawang Teri Medan (80g)">
+            <img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Oseng Bawang Teri Medan (80g)</span><span class="omenu-price">Rp16.500</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Oseng Bawang Teri Medan (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Oseng Bawang Teri Medan (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="18000" data-key="kering_tempe_teri_kacang" data-label="Kering Tempe Teri Kacang">
-            <img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Teri Kacang" />
-            <div class="omenu-info"><span class="omenu-name">Kering Tempe Teri Kacang</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="16500" data-key="pepes_telur_jamur" data-label="Pepes Telur Jamur (80g)">
+            <img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Pepes Telur Jamur (80g)</span><span class="omenu-price">Rp16.500</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Pepes Telur Jamur (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Pepes Telur Jamur (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="16500" data-key="cah_tauge_kulit_ayam" data-label="Cah Tauge Kulit Ayam">
-            <img src="img/cah-tauge-kulit-ayam.png" alt="Cah Tauge Kulit Ayam" />
-            <div class="omenu-info"><span class="omenu-name">Cah Tauge Kulit Ayam</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="18000" data-key="sate_lilit_ayam" data-label="Sate Lilit Ayam (80g · 3 pcs)">
+            <img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam (80g · 3 pcs)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Sate Lilit Ayam (80g · 3 pcs)</span><span class="omenu-price">Rp18.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Sate Lilit Ayam (80g · 3 pcs)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Sate Lilit Ayam (80g · 3 pcs)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="16500" data-key="tumis_brokoli_ayam" data-label="Tumis Brokoli Ayam">
-            <img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam" />
-            <div class="omenu-info"><span class="omenu-name">Tumis Brokoli Ayam</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="18000" data-key="tongkol_sambal_matah" data-label="Tongkol Sambal Matah (80g)">
+            <img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Tongkol Sambal Matah (80g)</span><span class="omenu-price">Rp18.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Tongkol Sambal Matah (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Tongkol Sambal Matah (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="16500" data-key="pepes_telur_jamur" data-label="Pepes Telur Jamur">
-            <img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur" />
-            <div class="omenu-info"><span class="omenu-name">Pepes Telur Jamur</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="18000" data-key="tumis_bakso_jamur" data-label="Tumis Bakso Jamur (80g)">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Tumis Bakso Jamur (80g)</span><span class="omenu-price">Rp18.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Tumis Bakso Jamur (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Tumis Bakso Jamur (80g)">+</button></div>
           </div>
-
-          <div class="omenu-item" data-price="4000" data-key="sambal_matah" data-label="Sambal Matah">
-            <img src="img/sambal-matah.png" alt="Sambal Matah" />
-            <div class="omenu-info"><span class="omenu-name">Sambal Matah</span><span class="omenu-price">Rp4.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="18000" data-key="ayam_kukus_jahe" data-label="Ayam Kukus Jahe (80g)">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Ayam Kukus Jahe (80g)</span><span class="omenu-price">Rp18.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Ayam Kukus Jahe (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Ayam Kukus Jahe (80g)">+</button></div>
           </div>
-
-        </div>
-      </div>
-
-      <!-- PAKET -->
-      <div class="oform-section">
-        <h3 class="oform-title">Atau Pilih Paket Bersa.toe</h3>
-        <p class="oform-sub">Bisa dikombinasikan dengan menu satuan di atas</p>
-        <div class="opaket-grid">
-
-          <div class="opaket-item" data-price="145000" data-key="paket_a" data-label="Paket Bersa.toe A">
-            <div class="opaket-info">
-              <span class="opaket-name">BERSA.TOE A</span>
-              <span class="opaket-desc">9 menu lengkap + Free Thermal Bag</span>
-              <span class="opaket-price">Rp145.000</span>
-            </div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="16000" data-key="dimsum_sawi_putih" data-label="Dimsum Sawi Putih (80g)">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Dimsum Sawi Putih (80g)</span><span class="omenu-price">Rp16.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Dimsum Sawi Putih (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Dimsum Sawi Putih (80g)">+</button></div>
           </div>
-
-          <div class="opaket-item" data-price="80000" data-key="paket_b" data-label="Paket Bersa.toe B">
-            <div class="opaket-info">
-              <span class="opaket-name">BERSA.TOE B</span>
-              <span class="opaket-desc">3 Protein + 2 Sayur</span>
-              <span class="opaket-price">Rp80.000</span>
-            </div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="16500" data-key="tumis_brokoli_ayam" data-label="Tumis Brokoli Ayam (80g)">
+            <img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam (80g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Tumis Brokoli Ayam (80g)</span><span class="omenu-price">Rp16.500</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Tumis Brokoli Ayam (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Tumis Brokoli Ayam (80g)">+</button></div>
           </div>
-
-          <div class="opaket-item" data-price="50000" data-key="paket_c" data-label="Paket Bersa.toe C">
-            <div class="opaket-info">
-              <span class="opaket-name">BERSA.TOE C</span>
-              <span class="opaket-desc">2 Protein + 1 Sayur</span>
-              <span class="opaket-price">Rp50.000</span>
-            </div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
+          <div class="omenu-item" data-price="11000" data-key="tumis_jagung_pakcoy" data-label="Tumis Jagung Pakcoy (80g)">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Tumis Jagung Pakcoy (80g)</span><span class="omenu-price">Rp11.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Tumis Jagung Pakcoy (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Tumis Jagung Pakcoy (80g)">+</button></div>
           </div>
-
+          <div class="omenu-item" data-price="12000" data-key="tumis_jamur_wortel" data-label="Tumis Jamur Wortel (80g)">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Tumis Jamur Wortel (80g)</span><span class="omenu-price">Rp12.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Tumis Jamur Wortel (80g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Tumis Jamur Wortel (80g)">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="4000" data-key="sambal_bawang" data-label="Sambal Bawang (40g)">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Sambal Bawang (40g)</span><span class="omenu-price">Rp4.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Sambal Bawang (40g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Sambal Bawang (40g)">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="4000" data-key="sambal_matah" data-label="Sambal Matah (40g)">
+            <img src="img/sambal-matah.png" alt="Sambal Matah (40g)" loading="lazy" />
+            <div class="omenu-info"><span class="omenu-name">Sambal Matah (40g)</span><span class="omenu-price">Rp4.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Sambal Matah (40g)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Sambal Matah (40g)">+</button></div>
+          </div>
+          <h4 class="oform-sub" style="margin:22px 0 10px">Minuman · On PO</h4>
+          <div class="omenu-item" data-price="10000" data-key="st_bv_001_150" data-label="Americano 150ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Americano 150ml</span><span class="omenu-price">Rp10.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Americano 150ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Americano 150ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="15000" data-key="st_bv_001_200" data-label="Americano 200ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Americano 200ml</span><span class="omenu-price">Rp15.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Americano 200ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Americano 200ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="50000" data-key="st_bv_001_500" data-label="Americano 500ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Americano 500ml</span><span class="omenu-price">Rp50.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Americano 500ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Americano 500ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="80000" data-key="st_bv_001_1000" data-label="Americano 1000ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Americano 1000ml</span><span class="omenu-price">Rp80.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Americano 1000ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Americano 1000ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="10000" data-key="st_bv_002_150" data-label="Latte Aren 150ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Aren 150ml</span><span class="omenu-price">Rp10.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Aren 150ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Aren 150ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="15000" data-key="st_bv_002_200" data-label="Latte Aren 200ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Aren 200ml</span><span class="omenu-price">Rp15.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Aren 200ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Aren 200ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="50000" data-key="st_bv_002_500" data-label="Latte Aren 500ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Aren 500ml</span><span class="omenu-price">Rp50.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Aren 500ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Aren 500ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="80000" data-key="st_bv_002_1000" data-label="Latte Aren 1000ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Aren 1000ml</span><span class="omenu-price">Rp80.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Aren 1000ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Aren 1000ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="10000" data-key="st_bv_003_150" data-label="Latte Pistachio 150ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Pistachio 150ml</span><span class="omenu-price">Rp10.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Pistachio 150ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Pistachio 150ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="15000" data-key="st_bv_003_200" data-label="Latte Pistachio 200ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Pistachio 200ml</span><span class="omenu-price">Rp15.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Pistachio 200ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Pistachio 200ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="50000" data-key="st_bv_003_500" data-label="Latte Pistachio 500ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Pistachio 500ml</span><span class="omenu-price">Rp50.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Pistachio 500ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Pistachio 500ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="80000" data-key="st_bv_003_1000" data-label="Latte Pistachio 1000ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Latte Pistachio 1000ml</span><span class="omenu-price">Rp80.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Latte Pistachio 1000ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Latte Pistachio 1000ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="10000" data-key="st_bv_004_150" data-label="Roasted Milk Tea 150ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Roasted Milk Tea 150ml</span><span class="omenu-price">Rp10.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Roasted Milk Tea 150ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Roasted Milk Tea 150ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="15000" data-key="st_bv_004_250" data-label="Roasted Milk Tea 250ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Roasted Milk Tea 250ml</span><span class="omenu-price">Rp15.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Roasted Milk Tea 250ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Roasted Milk Tea 250ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="50000" data-key="st_bv_004_500" data-label="Roasted Milk Tea 500ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Roasted Milk Tea 500ml</span><span class="omenu-price">Rp50.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Roasted Milk Tea 500ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Roasted Milk Tea 500ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="80000" data-key="st_bv_004_1000" data-label="Roasted Milk Tea 1000ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Roasted Milk Tea 1000ml</span><span class="omenu-price">Rp80.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Roasted Milk Tea 1000ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Roasted Milk Tea 1000ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="10000" data-key="st_bv_005_150" data-label="Matcha Latte 150ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Matcha Latte 150ml</span><span class="omenu-price">Rp10.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Matcha Latte 150ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Matcha Latte 150ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="15000" data-key="st_bv_005_250" data-label="Matcha Latte 250ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Matcha Latte 250ml</span><span class="omenu-price">Rp15.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Matcha Latte 250ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Matcha Latte 250ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="50000" data-key="st_bv_005_500" data-label="Matcha Latte 500ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Matcha Latte 500ml</span><span class="omenu-price">Rp50.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Matcha Latte 500ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Matcha Latte 500ml">+</button></div>
+          </div>
+          <div class="omenu-item" data-price="80000" data-key="st_bv_005_1000" data-label="Matcha Latte 1000ml">
+            <div class="omenu-placeholder">S</div>
+            <div class="omenu-info"><span class="omenu-name">Matcha Latte 1000ml</span><span class="omenu-price">Rp80.000</span></div>
+            <div class="oqty"><button type="button" onclick="chQty(this,-1)" aria-label="Kurangi Matcha Latte 1000ml">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)" aria-label="Tambah Matcha Latte 1000ml">+</button></div>
+          </div>
         </div>
       </div>
 
@@ -1301,32 +1426,16 @@
     lines.push('');
     lines.push('--- PESANAN ---');
 
-    const menuLabels = {
-      ayam_taichan:           'Ayam Taichan (Rp16.500)',
-      tongkol_sambal_matah:   'Tongkol Sambal Matah (Rp18.000)',
-      oseng_bawang_teri_medan:'Oseng Bawang Teri Medan (Rp16.500)',
-      cumi_asin_lombok_ijo:   'Cumi Asin Lombok Ijo (Rp18.000)',
-      sate_lilit_ayam:        'Sate Lilit Ayam (Rp18.000)',
-      kering_tempe_teri_kacang:'Kering Tempe Teri Kacang (Rp18.000)',
-      cah_tauge_kulit_ayam:   'Cah Tauge Kulit Ayam (Rp16.500)',
-      tumis_brokoli_ayam:     'Tumis Brokoli Ayam (Rp16.500)',
-      pepes_telur_jamur:      'Pepes Telur Jamur (Rp16.500)',
-      sambal_matah:           'Sambal Matah (Rp4.000)',
-      paket_a:                'Paket Bersa.toe A (Rp145.000)',
-      paket_b:                'Paket Bersa.toe B (Rp80.000)',
-      paket_c:                'Paket Bersa.toe C (Rp50.000)'
-    };
-
     let adaMenu = false;
-    Object.keys(menuLabels).forEach(key => {
+    document.querySelectorAll('.omenu-item[data-key]').forEach(el => {
+      const key = el.dataset.key;
       const qty = data[key] || 0;
       if (qty > 0) {
-        lines.push(qty + 'x ' + menuLabels[key]);
+        lines.push(qty + 'x ' + el.dataset.label + ' (' + 'Rp' + parseInt(el.dataset.price).toLocaleString('id-ID') + ')');
         adaMenu = true;
       }
     });
 
-    if (!adaMenu) lines.push('(belum ada menu dipilih)');
     lines.push('');
     lines.push('Total  : ' + data.total_item + ' item - Rp' + parseInt(data.total_harga).toLocaleString('id-ID'));
     if (selectedOngkir) {
@@ -1392,6 +1501,22 @@
       btn.disabled = false;
       btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> KIRIM ORDER VIA WHATSAPP';
     }, 400);
+  }
+
+  function updateBeveragePrice(select) {
+    const option = select.options[select.selectedIndex];
+    const price = parseInt(option.dataset.price, 10) || 0;
+    const priceEl = select.closest('.product-body').querySelector('.product-price');
+    priceEl.textContent = 'Rp' + price.toLocaleString('id-ID');
+  }
+
+  // Pilih ukuran minuman dan arahkan ke baris pesanan yang sesuai.
+  function orderBeverage(productId, button) {
+    const card = button.closest('.product-card');
+    const select = card.querySelector('.product-variant');
+    const size = select.value.replace('ml', '');
+    const key = productId.toLowerCase().replace(/-/g, '_') + '_' + size;
+    orderItem(key);
   }
 
   // Auto-select item dan scroll ke form
