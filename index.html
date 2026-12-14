@@ -4,1484 +4,1002 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SA.TOEAN - Setiap Rasa Punya Cerita</title>
-  <meta name="description" content="SA.TOEAN hadir membawa aneka sajian Nusantara dalam kemasan frozen food yang praktis. Tinggal siapkan, sajikan, dan nikmati bersama nasi hangat." />
-  <meta name="keywords" content="SA.TOEAN, frozen food, makanan nusantara, lauk praktis, frozen lauk, pesan frozen food" />
-  <meta property="og:title" content="SA.TOEAN - Setiap Rasa Punya Cerita" />
-  <meta property="og:description" content="Aneka sajian Nusantara dalam kemasan frozen food yang praktis. Tinggal siapkan, sajikan, dan nikmati." />
-  <meta property="og:type" content="website" />
-
+  <meta name="description" content="SA.TOEAN - Aneka sajian Nusantara dalam kemasan frozen food yang praktis dan minuman ready to drink premium." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
+    /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --green:    #5C4033;
-      --green-dk: #4a3029;
-      --green-lt: #7a5547;
-      --cream:    #F5F0E8;
-      --cream-dk: #ede5d8;
-      --gold:     #C4956A;
-      --terra:    #C2614A;
+      --bg:       #FDFAF5;
+      --bg2:      #F5F0E6;
+      --black:    #1C1C1C;
+      --black2:   #2D2D2D;
+      --gold:     #C8923A;
+      --gold-lt:  #E0A84E;
+      --gold-dk:  #A87530;
+      --linen:    #F0EBE1;
+      --linen2:   #E8E0D4;
       --white:    #FFFFFF;
-      --text:     #2a1f1a;
-      --text-lt:  #6b5a52;
-      --radius:   16px;
-      --shadow:   0 4px 24px rgba(0,0,0,.09);
-      --shadow-md:0 8px 40px rgba(0,0,0,.13);
-      --transition: .3s cubic-bezier(.4,0,.2,1);
+      --text:     #2D2D2D;
+      --text-lt:  #7A6E65;
+      --sage:     #4A7C59;
+      --copper:   #B87333;
+      --radius:   12px;
+      --radius-lg:20px;
+      --shadow:   0 2px 16px rgba(28,28,28,.08);
+      --shadow-md:0 8px 32px rgba(28,28,28,.12);
+      --shadow-lg:0 16px 48px rgba(28,28,28,.16);
+      --trans:    .25s cubic-bezier(.4,0,.2,1);
     }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: var(--cream);
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
       font-size: 15px;
-      line-height: 1.65;
+      line-height: 1.6;
     }
     img { display: block; width: 100%; height: auto; }
     a { text-decoration: none; color: inherit; }
     button { cursor: pointer; border: none; background: none; font-family: inherit; }
 
-    /* TYPOGRAPHY */
-    h1,h2,h3 { font-family: 'Playfair Display', serif; line-height: 1.2; }
-    .section-label {
-      font-size: 11px; font-weight: 700;
-      letter-spacing: .18em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 10px;
+    /* ===== TYPOGRAPHY ===== */
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; }
+    .label {
+      font-size: 10px; font-weight: 600; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--gold);
     }
 
-    /* LAYOUT */
-    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
-    section { padding: 72px 0; }
+    /* ===== LAYOUT ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 80px 0; }
 
-    /* BUTTONS */
+    /* ===== BUTTONS ===== */
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
-      gap: 8px; padding: 14px 28px; border-radius: 50px;
-      font-weight: 700; font-size: 14px; letter-spacing: .04em;
-      transition: var(--transition); white-space: nowrap;
+      gap: 8px; padding: 13px 28px; border-radius: 50px;
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      transition: var(--trans); white-space: nowrap; cursor: pointer;
     }
-    .btn-primary { background: var(--green); color: var(--white); }
-    .btn-primary:hover { background: var(--green-lt); transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .btn-outline { background: transparent; color: var(--green); border: 2px solid var(--green); }
-    .btn-outline:hover { background: var(--green); color: var(--white); transform: translateY(-2px); }
+    .btn-dark { background: var(--black); color: var(--white); }
+    .btn-dark:hover { background: var(--black2); transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .btn-gold { background: var(--gold); color: var(--white); }
-    .btn-gold:hover { background: #a87d55; transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .btn-wa { background: #25D366; color: var(--white); font-size: 15px; padding: 16px 36px; }
-    .btn-wa:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(37,211,102,.35); }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--black); color: var(--black); }
+    .btn-outline:hover { background: var(--black); color: var(--white); }
+    .btn-wa { background: #25D366; color: var(--white); }
+    .btn-wa:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
 
-    /* NAVBAR */
+    /* ===== NAVBAR ===== */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 999;
-      background: rgba(250,248,239,.92);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(92,64,51,.08);
-      transition: var(--transition);
+      background: rgba(253,250,245,.95);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--linen2);
     }
     .nav-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 64px; padding: 0 20px; max-width: 1100px; margin: 0 auto;
+      height: 68px; max-width: 1200px; margin: 0 auto; padding: 0 24px;
     }
-    .nav-logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--green); letter-spacing: .04em; }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a { font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--text); transition: color var(--transition); }
-    .nav-links a:hover { color: var(--green); }
-    .nav-cta { display: flex; }
-    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
-    .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--green); border-radius: 2px; transition: var(--transition); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-weight: 700; color: var(--black); letter-spacing: .06em;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 13px; font-weight: 500; color: var(--text-lt); transition: color var(--trans); }
+    .nav-links a:hover { color: var(--black); }
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+    .nav-cart-btn {
+      position: relative; width: 44px; height: 44px; border-radius: 50%;
+      background: var(--linen); display: flex; align-items: center; justify-content: center;
+      transition: var(--trans); cursor: pointer; border: none;
+    }
+    .nav-cart-btn:hover { background: var(--linen2); }
+    .cart-badge {
+      position: absolute; top: -2px; right: -2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--gold); color: var(--white);
+      font-size: 10px; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+    }
+    .cart-badge.show { display: flex; }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; padding: 4px; cursor: pointer; }
+    .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--black); transition: var(--trans); }
     .mobile-menu {
-      display: none; position: fixed; top: 64px; left: 0; right: 0;
-      background: var(--cream); border-bottom: 1px solid rgba(92,64,51,.1);
-      padding: 20px; z-index: 998; flex-direction: column; gap: 12px;
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--linen2);
+      padding: 20px 24px; z-index: 998; flex-direction: column; gap: 4px;
     }
     .mobile-menu.open { display: flex; }
-    .mobile-menu a { font-size: 15px; font-weight: 600; color: var(--text); padding: 10px 0; border-bottom: 1px solid var(--cream-dk); }
+    .mobile-menu a { font-size: 15px; font-weight: 500; padding: 12px 0; border-bottom: 1px solid var(--linen2); color: var(--text); }
     .mobile-menu a:last-child { border-bottom: none; }
 
-    /* HERO */
+    /* ===== HERO ===== */
     #hero {
-      padding-top: 64px; min-height: 100svh;
-      background: var(--green); display: flex; align-items: center;
-      position: relative; overflow: hidden;
+      padding-top: 68px; min-height: 100svh;
+      background: var(--black); position: relative; overflow: hidden;
+      display: flex; align-items: center;
     }
-    .hero-bg-pattern {
+    .hero-bg {
       position: absolute; inset: 0;
-      background-image:
-        radial-gradient(circle at 15% 50%, rgba(196,149,106,.12) 0%, transparent 50%),
-        radial-gradient(circle at 85% 20%, rgba(255,255,255,.05) 0%, transparent 40%);
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(200,146,58,.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(200,146,58,.06) 0%, transparent 50%);
     }
     .hero-inner {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
-      align-items: center; width: 100%; max-width: 1100px;
-      margin: 0 auto; padding: 60px 20px; position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+      padding: 80px 24px; position: relative; z-index: 1; width: 100%;
     }
     .hero-text { color: var(--white); }
-    .hero-label { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
-    .hero-title { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; line-height: 1.1; margin-bottom: 20px; color: var(--white); }
+    .hero-text .label { color: var(--gold); margin-bottom: 20px; display: block; }
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5rem); font-weight: 600;
+      line-height: 1.05; margin-bottom: 24px; color: var(--white);
+    }
     .hero-title em { color: var(--gold); font-style: italic; }
-    .hero-sub { font-size: 16px; line-height: 1.7; color: rgba(255,255,255,.8); margin-bottom: 36px; max-width: 440px; }
-    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-    .hero-img-grid { display: none; }
-    .hero-img-wrap { position: relative; }
-    .hero-slider { position: relative; border-radius: var(--radius); overflow: hidden; }
-    .hero-slides { display: flex; transition: transform .5s cubic-bezier(.4,0,.2,1); }
+    .hero-desc { font-size: 15px; color: rgba(255,255,255,.6); line-height: 1.8; margin-bottom: 40px; max-width: 400px; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-visual { position: relative; }
+    .hero-slider { border-radius: var(--radius-lg); overflow: hidden; position: relative; }
+    .hero-slides { display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1); }
     .hero-slide { min-width: 100%; }
-    .hero-slide img { width: 100%; height: auto; display: block; border-radius: 0; }
-    .hero-slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
-    .hero-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35); border: none; cursor: pointer; transition: background .3s, transform .3s; padding: 0; }
-    .hero-dot.active { background: var(--gold); transform: scale(1.3); }
-    .hero-slider-nav { position: absolute; top: 50%; transform: translateY(-50%); display: flex; justify-content: space-between; width: 100%; padding: 0 10px; pointer-events: none; }
-    .hero-nav-btn { width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,.35); border: none; color: #fff; font-size: 18px; cursor: pointer; pointer-events: all; display: flex; align-items: center; justify-content: center; transition: background .3s; }
-    .hero-badge {
-      position: absolute; bottom: -16px; left: -16px;
-      background: var(--gold); color: var(--white); border-radius: 50%;
-      width: 90px; height: 90px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-      font-size: 10px; font-weight: 700; line-height: 1.3; letter-spacing: .04em;
-      box-shadow: var(--shadow-md);
+    .hero-slide img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .hero-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      display: flex; justify-content: space-between;
+      width: 100%; padding: 0 12px; pointer-events: none;
     }
-    .hero-badge span { font-size: 20px; display: block; }
+    .hero-nav-btn {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(253,250,245,.15); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.2); color: var(--white);
+      font-size: 18px; cursor: pointer; pointer-events: all;
+      display: flex; align-items: center; justify-content: center;
+      transition: var(--trans);
+    }
+    .hero-nav-btn:hover { background: rgba(200,146,58,.4); }
+    .hero-dots { display: flex; gap: 6px; justify-content: center; margin-top: 16px; }
+    .hero-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,.25); border: none; cursor: pointer;
+      transition: var(--trans); padding: 0;
+    }
+    .hero-dot.active { background: var(--gold); transform: scale(1.4); }
+    .hero-stats {
+      display: flex; gap: 32px; margin-top: 32px;
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .hero-stat .n { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--gold); }
+    .hero-stat .l { font-size: 11px; color: rgba(255,255,255,.5); letter-spacing: .08em; text-transform: uppercase; }
 
-    /* BRAND INTRO */
-    #intro { background: var(--cream); }
-    .intro-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
-    .intro-text h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--green); margin-bottom: 20px; }
-    .intro-text p { color: var(--text-lt); font-size: 16px; line-height: 1.8; margin-bottom: 28px; }
-    .intro-stats { display: flex; gap: 32px; margin-top: 8px; }
-    .intro-stat .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--green); font-weight: 700; }
-    .intro-stat .lbl { font-size: 12px; color: var(--text-lt); font-weight: 600; letter-spacing: .05em; }
-    .intro-img-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
-    .intro-img-col .img-tall { grid-row: 1 / 3; aspect-ratio: 3/4; overflow: hidden; border-radius: var(--radius); }
-    .intro-img-col .img-sq { aspect-ratio: 4/3; overflow: hidden; border-radius: var(--radius); }
-    .intro-img-col img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .intro-img-col img:hover { transform: scale(1.04); }
+    /* ===== CATEGORY NAV ===== */
+    .cat-nav { background: var(--white); border-bottom: 1px solid var(--linen2); position: sticky; top: 68px; z-index: 90; }
+    .cat-nav-inner { display: flex; gap: 0; max-width: 1200px; margin: 0 auto; padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
+    .cat-nav-inner::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      padding: 16px 28px; font-size: 13px; font-weight: 500;
+      color: var(--text-lt); border-bottom: 2px solid transparent;
+      transition: var(--trans); white-space: nowrap; cursor: pointer; background: none; border-top: none; border-left: none; border-right: none;
+    }
+    .cat-tab:hover { color: var(--black); }
+    .cat-tab.active { color: var(--black); border-bottom-color: var(--gold); font-weight: 600; }
 
-    /* CATALOG */
-    #catalog { background: var(--white); }
-    .catalog-header { text-align: center; margin-bottom: 48px; }
-    .catalog-header h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--green); margin-bottom: 12px; }
-    .catalog-header p { color: var(--text-lt); max-width: 480px; margin: 0 auto; }
-    .catalog-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 36px; }
-    .tab-btn {
-      padding: 10px 28px; border-radius: 50px;
-      font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
-      border: 2px solid transparent; transition: var(--transition); cursor: pointer;
-    }
-    .tab-btn.active, .tab-btn:hover { background: var(--green); color: var(--white); }
-    .tab-btn:not(.active) { background: var(--cream); color: var(--text); border-color: var(--cream-dk); }
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
-    .product-card {
-      background: var(--white); border-radius: var(--radius); overflow: hidden;
-      box-shadow: var(--shadow); transition: transform var(--transition), box-shadow var(--transition);
-      border: 1px solid rgba(0,0,0,.05);
-    }
-    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
-    .product-img { aspect-ratio: 4/3; overflow: hidden; background: var(--cream-dk); }
-    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-    .product-card:hover .product-img img { transform: scale(1.06); }
-    .product-body { padding: 18px 18px 20px; }
-    .product-category { font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
-    .product-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-    .product-desc { font-size: 13px; color: var(--text-lt); line-height: 1.6; margin-bottom: 14px; }
-    .product-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .product-price { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--green); }
-    .btn-order-sm {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 9px 18px; background: var(--green); color: var(--white);
-      border-radius: 50px; font-size: 12px; font-weight: 700; letter-spacing: .04em;
-      transition: var(--transition); white-space: nowrap;
-    }
-    .btn-order-sm:hover { background: var(--green-lt); transform: translateY(-2px); }
+    /* ===== SECTION HEADERS ===== */
+    .section-header { margin-bottom: 48px; }
+    .section-header h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--black); margin-bottom: 10px; }
+    .section-header p { color: var(--text-lt); max-width: 480px; }
 
-    /* PACKAGES */
-    #packages { background: var(--green); color: var(--white); }
-    .pkg-header { text-align: center; margin-bottom: 48px; }
-    .pkg-header h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--white); margin-bottom: 10px; }
-    .pkg-header .sub { font-size: 1.1rem; color: var(--gold); font-weight: 700; margin-bottom: 10px; }
-    .pkg-header p { color: rgba(255,255,255,.75); max-width: 520px; margin: 0 auto; }
-    .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
-    .pkg-card {
-      border-radius: var(--radius); padding: 32px 24px; position: relative;
+    /* ===== FILTER TABS ===== */
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+    .filter-tab {
+      padding: 8px 20px; border-radius: 50px; font-size: 12px; font-weight: 600;
+      letter-spacing: .04em; border: 1.5px solid var(--linen2);
+      background: var(--white); color: var(--text-lt); cursor: pointer; transition: var(--trans);
+    }
+    .filter-tab:hover { border-color: var(--black); color: var(--black); }
+    .filter-tab.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+    /* ===== PRODUCT GRID ===== */
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* ===== PRODUCT CARD ===== */
+    .prod-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--linen2);
+      transition: transform var(--trans), box-shadow var(--trans);
       display: flex; flex-direction: column;
-      transition: transform var(--transition), box-shadow var(--transition);
     }
-    .pkg-card:hover { transform: translateY(-6px); box-shadow: 0 20px 56px rgba(0,0,0,.25); }
+    .prod-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .prod-img { aspect-ratio: 1; overflow: hidden; background: var(--linen); position: relative; }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .prod-card:hover .prod-img img { transform: scale(1.05); }
+    .prod-badge {
+      position: absolute; top: 10px; left: 10px;
+      padding: 4px 10px; border-radius: 50px; font-size: 10px; font-weight: 700;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .badge-ready { background: var(--sage); color: var(--white); }
+    .badge-opo { background: var(--copper); color: var(--white); }
+    .prod-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .prod-cat { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .prod-name { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--black); margin-bottom: 4px; line-height: 1.2; }
+    .prod-desc { font-size: 12px; color: var(--text-lt); line-height: 1.6; margin-bottom: 14px; flex: 1; }
+    .prod-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .prod-price { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 600; color: var(--black); }
+    .btn-add {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 300; transition: var(--trans); border: none; cursor: pointer; flex-shrink: 0;
+    }
+    .btn-add:hover { background: var(--gold); transform: scale(1.1); }
 
-    /* Paket A - Cream */
-    .pkg-card-a { background: var(--cream); border: 1px solid rgba(196,149,106,.3); color: var(--text); }
-    .pkg-card-a .pkg-name        { color: var(--green); }
-    .pkg-card-a .pkg-isi         { color: var(--text-lt); }
-    .pkg-card-a .pkg-price-normal{ color: var(--text-lt); opacity: .6; text-decoration: line-through; font-size:13px; margin-bottom:2px; }
-    .pkg-card-a .pkg-price-promo { color: var(--green); }
-    .pkg-card-a .pkg-recs-label  { color: var(--text-lt); }
-    .pkg-card-a .pkg-recs li     { color: var(--text); }
-    .pkg-card-a .pkg-bonus       { background: rgba(92,64,51,.08); border: 1px solid rgba(92,64,51,.2); color: var(--green); }
+    /* ===== BEVERAGE CARD ===== */
+    .bev-card {
+      background: var(--white); border-radius: var(--radius-lg);
+      overflow: hidden; border: 1px solid var(--linen2);
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .bev-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .bev-img { aspect-ratio: 3/4; overflow: hidden; background: var(--linen); position: relative; }
+    .bev-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .bev-card:hover .bev-img img { transform: scale(1.05); }
+    .bev-body { padding: 20px; }
+    .bev-cat { font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+    .bev-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--black); margin-bottom: 6px; }
+    .bev-desc { font-size: 12px; color: var(--text-lt); margin-bottom: 16px; line-height: 1.6; }
+    .bev-sizes { display: flex; flex-direction: column; gap: 8px; }
+    .bev-size-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; border-radius: 10px;
+      border: 1.5px solid var(--linen2); cursor: pointer;
+      transition: var(--trans);
+    }
+    .bev-size-row:hover { border-color: var(--gold); background: rgba(200,146,58,.04); }
+    .bev-size-label { font-size: 13px; font-weight: 500; color: var(--black); }
+    .bev-size-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--black); }
+    .bev-size-add {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--black); color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; border: none; cursor: pointer; transition: var(--trans); flex-shrink: 0;
+    }
+    .bev-size-add:hover { background: var(--gold); }
 
-    /* Paket B - Gold */
-    .pkg-card-b { background: var(--gold); border: 1px solid #a87d55; }
-    .pkg-card-b .pkg-name        { color: #fff; }
-    .pkg-card-b .pkg-isi         { color: rgba(255,255,255,.85); }
-    .pkg-card-b .pkg-price-normal{ color: rgba(255,255,255,.65); text-decoration: line-through; font-size:13px; margin-bottom:2px; }
-    .pkg-card-b .pkg-price-promo { color: #fff; }
-    .pkg-card-b .pkg-recs-label  { color: rgba(255,255,255,.75); }
-    .pkg-card-b .pkg-recs li     { color: rgba(255,255,255,.9); }
-    .pkg-card-b .pkg-recs li::before { color: #fff; }
-    .pkg-card-b .btn-pkg         { background: #fff; color: var(--gold); }
-    .pkg-card-b .btn-pkg:hover   { background: var(--cream); }
-
-    /* Paket C - Transparan */
-    .pkg-card-c { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); color: var(--white); }
-    .pkg-card-c .pkg-name        { color: var(--gold); }
-    .pkg-card-c .pkg-isi         { color: rgba(255,255,255,.7); }
-    .pkg-card-c .pkg-price-normal{ color: rgba(255,255,255,.45); text-decoration: line-through; font-size:13px; margin-bottom:2px; }
-    .pkg-card-c .pkg-price-promo { color: var(--gold); }
-    .pkg-card-c .pkg-recs-label  { color: rgba(255,255,255,.5); }
-    .pkg-card-c .pkg-recs li     { color: rgba(255,255,255,.8); }
-
-    /* Shared pkg elements */
-    .pkg-name { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 6px; }
-    .pkg-isi  { font-size: 13px; margin-bottom: 20px; }
+    /* ===== PACKAGE SECTION ===== */
+    #packages { background: var(--black); }
+    #packages .section-header h2 { color: var(--white); }
+    #packages .section-header p { color: rgba(255,255,255,.5); }
+    #packages .label { color: var(--gold); }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pkg-card {
+      border-radius: var(--radius-lg); overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.04);
+      display: flex; flex-direction: column;
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.3); }
+    .pkg-img { aspect-ratio: 4/3; overflow: hidden; background: rgba(255,255,255,.06); position: relative; }
+    .pkg-img img { width: 100%; height: 100%; object-fit: cover; }
+    .pkg-img-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: rgba(255,255,255,.3);
+    }
+    .pkg-body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); margin-bottom: 8px; }
+    .pkg-isi { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 16px; line-height: 1.6; }
     .pkg-price-wrap { margin-bottom: 20px; }
-    .pkg-price-promo { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
-    .pkg-recs { margin-bottom: 20px; }
-    .pkg-recs-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
-    .pkg-recs ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-    .pkg-recs li { font-size: 12px; padding-left: 14px; position: relative; }
-    .pkg-recs li::before { content: '\2726'; position: absolute; left: 0; color: var(--gold); font-size: 8px; top: 3px; }
+    .pkg-price-normal { font-size: 12px; color: rgba(255,255,255,.35); text-decoration: line-through; margin-bottom: 2px; }
+    .pkg-price-promo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 600; color: var(--gold); }
     .pkg-bonus {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(196,149,106,.15); border: 1px solid rgba(196,149,106,.3);
-      border-radius: 8px; padding: 8px 12px;
-      font-size: 12px; font-weight: 600; color: var(--gold); margin-bottom: 20px;
+      background: rgba(200,146,58,.12); border: 1px solid rgba(200,146,58,.25);
+      border-radius: 8px; padding: 7px 12px;
+      font-size: 11px; font-weight: 600; color: var(--gold); margin-bottom: 20px;
     }
-    .btn-pkg {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 100%; padding: 14px; border-radius: 50px;
-      font-weight: 700; font-size: 14px; letter-spacing: .05em; text-transform: uppercase;
-      margin-top: auto; transition: var(--transition); background: var(--gold); color: var(--white);
+    .pkg-status { font-size: 11px; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+    .btn-pkg-add {
+      width: 100%; padding: 13px; border-radius: 10px;
+      background: var(--gold); color: var(--white);
+      font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      border: none; cursor: pointer; margin-top: auto;
+      transition: var(--trans); display: flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn-pkg:hover { filter: brightness(1.1); transform: translateY(-2px); }
+    .btn-pkg-add:hover { background: var(--gold-lt); transform: translateY(-2px); }
 
-    /* WHY */
-    #why { background: var(--cream); }
-    .why-header { text-align: center; margin-bottom: 48px; }
-    .why-header h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--green); margin-bottom: 10px; }
-    .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-    .why-card {
-      background: var(--white); border-radius: var(--radius); padding: 32px 28px;
-      display: flex; gap: 20px; align-items: flex-start;
-      box-shadow: var(--shadow); transition: transform var(--transition);
+    /* ===== CART PANEL ===== */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(28,28,28,.5);
+      z-index: 1000; opacity: 0; pointer-events: none; transition: opacity var(--trans);
     }
-    .why-card:hover { transform: translateY(-4px); }
-    .why-icon {
-      width: 52px; height: 52px; border-radius: 14px;
-      background: rgba(92,64,51,.08); display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0;
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-panel {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 420px; max-width: 100vw;
+      background: var(--white); z-index: 1001; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+      box-shadow: var(--shadow-lg);
     }
-    .why-text h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--green); margin-bottom: 6px; }
-    .why-text p { font-size: 14px; color: var(--text-lt); line-height: 1.7; }
-
-    /* HOW TO SERVE */
-    #howto { background: var(--white); }
-    .howto-header { text-align: center; margin-bottom: 48px; }
-    .howto-header h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--green); margin-bottom: 10px; }
-    .howto-header p { color: var(--text-lt); max-width: 480px; margin: 0 auto; }
-    .methods-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 36px; }
-    .method-card {
-      background: var(--cream); border-radius: var(--radius); padding: 28px 22px;
-      border: 1px solid var(--cream-dk); transition: transform var(--transition), box-shadow var(--transition);
+    .cart-panel.open { transform: translateX(0); }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px; border-bottom: 1px solid var(--linen2);
     }
-    .method-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .method-icon {
-      width: 56px; height: 56px; background: var(--green); border-radius: 16px;
-      display: flex; align-items: center; justify-content: center; margin-bottom: 16px;
-    }
-    .method-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green); font-weight: 700; margin-bottom: 14px; }
-    .method-steps { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .method-steps li { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-lt); line-height: 1.6; }
-    .step-num {
-      width: 22px; height: 22px; border-radius: 50%; background: var(--green);
-      color: var(--white); font-size: 11px; font-weight: 700;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
-    }
-    .howto-tip {
-      background: rgba(92,64,51,.06); border-left: 4px solid var(--green);
-      border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px;
-      display: flex; gap: 14px; align-items: flex-start;
-    }
-    .howto-tip .tip-icon { flex-shrink: 0; }
-    .howto-tip p { font-size: 14px; color: var(--text-lt); line-height: 1.7; }
-    .howto-tip strong { color: var(--green); }
-
-    /* ORDER */
-    #order { background: var(--green); text-align: center; }
-    .order-inner { max-width: 600px; margin: 0 auto; }
-    .order-inner h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); color: var(--white); margin-bottom: 16px; }
-    .order-inner p { color: rgba(255,255,255,.8); font-size: 16px; line-height: 1.7; margin-bottom: 36px; }
-
-    /* FOOTER */
-    footer { background: #3a2318; color: rgba(255,255,255,.75); padding: 48px 0 32px; }
-    .footer-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px; }
-    .footer-logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--white); }
-    .footer-tagline { font-size: 13px; font-style: italic; color: var(--gold); }
-    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
-    .footer-link { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.75); transition: color var(--transition); }
-    .footer-link:hover { color: var(--white); }
-    .footer-copy { font-size: 12px; color: rgba(255,255,255,.35); border-top: 1px solid rgba(255,255,255,.08); padding-top: 20px; width: 100%; text-align: center; }
-
-    /* FLOATING WA */
-    .floating-wa {
-      position: fixed; bottom: 24px; right: 24px; z-index: 990;
-      width: 56px; height: 56px; background: #25D366; border-radius: 50%;
+    .cart-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--black); }
+    .cart-close {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--linen);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 20px rgba(37,211,102,.45); transition: transform var(--transition), box-shadow var(--transition);
+      font-size: 18px; cursor: pointer; border: none; transition: var(--trans);
     }
-    .floating-wa:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.55); }
-    .floating-wa svg { width: 28px; height: 28px; fill: var(--white); }
-
-    /* ANIMATIONS */
-    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity .6s ease, transform .6s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-title { font-size: 2.4rem; }
-      .hero-sub { max-width: 100%; }
-      .intro-inner { grid-template-columns: 1fr; gap: 36px; }
-      .intro-img-col { order: -1; }
-      .packages-grid { grid-template-columns: 1fr; gap: 20px; }
-      .methods-grid { grid-template-columns: 1fr; }
-      .why-grid { grid-template-columns: 1fr; }
+    .cart-close:hover { background: var(--linen2); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; gap: 12px; color: var(--text-lt);
     }
-    @media (max-width: 600px) {
+    .cart-empty svg { opacity: .3; }
+    .cart-item {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid var(--linen2);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-img {
+      width: 56px; height: 56px; border-radius: 10px;
+      overflow: hidden; flex-shrink: 0; background: var(--linen);
+    }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: cover; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-size: 13px; font-weight: 600; color: var(--black); margin-bottom: 2px; }
+    .cart-item-sub { font-size: 11px; color: var(--text-lt); margin-bottom: 8px; }
+    .cart-item-ctrl { display: flex; align-items: center; gap: 10px; }
+    .qty-btn-sm {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--linen); border: none; cursor: pointer;
+      font-size: 14px; display: flex; align-items: center; justify-content: center;
+      transition: var(--trans);
+    }
+    .qty-btn-sm:hover { background: var(--linen2); }
+    .qty-num { font-size: 13px; font-weight: 600; min-width: 20px; text-align: center; }
+    .cart-item-price { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--black); flex-shrink: 0; }
+    .cart-item-remove { background: none; border: none; cursor: pointer; color: var(--text-lt); font-size: 16px; padding: 2px; transition: color var(--trans); }
+    .cart-item-remove:hover { color: #c0392b; }
+    .cart-footer { padding: 20px 24px; border-top: 1px solid var(--linen2); }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .cart-total-label { font-size: 14px; font-weight: 500; color: var(--text-lt); }
+    .cart-total-val { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; color: var(--black); }
+    .btn-checkout {
+      width: 100%; padding: 15px; border-radius: 12px;
+      background: #25D366; color: var(--white);
+      font-size: 14px; font-weight: 600; letter-spacing: .04em;
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: var(--trans);
+    }
+    .btn-checkout:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+
+    /* ===== WHY ===== */
+    #why { background: var(--linen); }
+    .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+    .why-card { padding: 32px 24px; }
+    .why-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--white); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .why-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--black); margin-bottom: 8px; }
+    .why-card p { font-size: 13px; color: var(--text-lt); line-height: 1.7; }
+
+    /* ===== FOOTER ===== */
+    footer { background: var(--black); color: rgba(255,255,255,.6); padding: 56px 0 32px; }
+    .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .footer-brand .tagline { font-style: italic; color: var(--gold); font-size: 13px; margin-bottom: 16px; }
+    .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+    .footer-col h4 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--white); margin-bottom: 16px; letter-spacing: .04em; }
+    .footer-col a { display: block; font-size: 13px; color: rgba(255,255,255,.5); margin-bottom: 10px; transition: color var(--trans); }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom { display: flex; align-items: center; justify-content: space-between; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); font-size: 12px; }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center;
+      transition: var(--trans);
+    }
+    .footer-social a:hover { background: var(--gold); }
+
+    /* ===== ANIMATIONS ===== */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .products-grid { grid-template-columns: repeat(3,1fr); }
+      .why-grid { grid-template-columns: repeat(2,1fr); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
       section { padding: 56px 0; }
-      .nav-links, .nav-cta { display: none; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-title { font-size: 3rem; }
+      .nav-links, .nav-right .btn { display: none; }
       .nav-hamburger { display: flex; }
-      .hero-inner { padding: 48px 20px; }
-      .hero-title { font-size: 2rem; }
-      .hero-buttons { flex-direction: column; align-items: flex-start; }
-      .products-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
-      .product-body { padding: 12px 12px 14px; }
-      .product-name { font-size: 1rem; }
-      .product-desc { font-size: 12px; }
-      .product-price { font-size: 1.1rem; }
-      .btn-order-sm { font-size: 11px; padding: 7px 12px; }
-      .floating-wa { bottom: 16px; right: 16px; }
+      .products-grid { grid-template-columns: repeat(2,1fr); gap: 14px; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+      .cart-panel { width: 100vw; }
     }
-    @media (max-width: 400px) {
-      .products-grid { grid-template-columns: 1fr; }
+    @media (max-width: 480px) {
+      .products-grid { grid-template-columns: repeat(2,1fr); gap: 10px; }
+      .hero-title { font-size: 2.4rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAVBAR -->
-<nav role="navigation" aria-label="Navigasi utama">
+<!-- ===== NAVBAR ===== -->
+<nav>
   <div class="nav-inner">
-    <a class="nav-logo" href="#hero" aria-label="SA.TOEAN">SA.TOEAN</a>
-    <ul class="nav-links" role="list">
-      <li><a href="#catalog">Menu</a></li>
-      <li><a href="#packages">Paket</a></li>
-      <li><a href="#howto">Cara Saji</a></li>
-      <li><a href="#order">Order</a></li>
+    <a class="nav-logo" href="#">SA.TOEAN</a>
+    <ul class="nav-links">
+      <li><a href="#food">Food</a></li>
+      <li><a href="#beverage">Beverage</a></li>
+      <li><a href="#packages">Package</a></li>
     </ul>
-    <div class="nav-cta"></div>
-    <button class="nav-hamburger" id="hamburger" aria-label="Buka menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-right">
+      <button class="nav-cart-btn" onclick="toggleCart()" aria-label="Keranjang">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#catalog" onclick="closeMobileMenu()">Menu</a>
-  <a href="#packages" onclick="closeMobileMenu()">Paket Bersa.toe</a>
-  <a href="#why" onclick="closeMobileMenu()">Keunggulan</a>
-  <a href="#howto" onclick="closeMobileMenu()">Cara Sajian</a>
-  <a href="#order" onclick="closeMobileMenu()">Order Sekarang</a>
+  <a href="#food" onclick="closeMenu()">Food</a>
+  <a href="#beverage" onclick="closeMenu()">Beverage</a>
+  <a href="#packages" onclick="closeMenu()">Package</a>
 </div>
 
-<!-- HERO -->
+<!-- ===== HERO ===== -->
 <section id="hero">
-  <div class="hero-bg-pattern" aria-hidden="true"></div>
+  <div class="hero-bg"></div>
   <div class="hero-inner">
-    <div class="hero-text fade-in">
-      <span class="hero-label">Setiap Rasa Punya Cerita</span>
-      <h1 class="hero-title">
-        Rasa Nusantara,<br><em>Lebih Praktis</em><br>Dinikmati.
-      </h1>
-      <p class="hero-sub">
-        Temukan aneka sajian Nusantara favoritmu dalam kemasan frozen food yang praktis. Tinggal siapkan, sajikan, dan nikmati.
-      </p>
-      <div class="hero-buttons">
-        <a class="btn btn-gold" href="#catalog">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          Lihat Menu
-        </a>
-        <a class="btn btn-outline" style="color:var(--white);border-color:rgba(255,255,255,.5);"
-           href="#order">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          Order Sekarang
-        </a>
+    <div class="hero-text fade-up">
+      <span class="label">Setiap Rasa Punya Cerita</span>
+      <h1 class="hero-title">Rasa<br>Nusantara,<br><em>Lebih Dekat.</em></h1>
+      <p class="hero-desc">Frozen food premium dan minuman ready to drink SA.TOEAN — dinikmati kapan saja, di mana saja.</p>
+      <div class="hero-btns">
+        <a href="#food" class="btn btn-gold">Lihat Katalog</a>
+        <a href="#packages" class="btn btn-outline" style="color:rgba(255,255,255,.8);border-color:rgba(255,255,255,.25);">Lihat Paket</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="n" id="heroFoodCount">16</div><div class="l">Menu Food</div></div>
+        <div class="hero-stat"><div class="n">5</div><div class="l">Menu Minuman</div></div>
+        <div class="hero-stat"><div class="n">3</div><div class="l">Paket Hemat</div></div>
       </div>
     </div>
-    <div class="hero-img-wrap fade-in" style="transition-delay:.15s">
+    <div class="hero-visual fade-up" style="transition-delay:.15s">
       <div class="hero-slider">
         <div class="hero-slides" id="heroSlides">
-          <div class="hero-slide"><img src="img/ayam-taichan.png" alt="Ayam Taichan SA.TOEAN" loading="eager" /></div>
-          <div class="hero-slide"><img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Teri Kacang SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/cah-tauge-kulit-ayam.png" alt="Cah Tauge Kulit Ayam SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam SA.TOEAN" loading="lazy" /></div>
-          <div class="hero-slide"><img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur SA.TOEAN" loading="lazy" /></div>
+          <div class="hero-slide"><img src="img/fd-001-ayam-taichan.png" alt="Ayam Taichan" /></div>
+          <div class="hero-slide"><img src="img/fd-008-tongkol-sambal-matah.png" alt="Tongkol Sambal Matah" /></div>
+          <div class="hero-slide"><img src="img/fd-007-sate-lilit-ayam.png" alt="Sate Lilit Ayam" /></div>
+          <div class="hero-slide"><img src="img/bv-001-coffee-americano.jpg" alt="Coffee Americano" /></div>
+          <div class="hero-slide"><img src="img/bv-005-matcha-latte.jpg" alt="Matcha Latte" /></div>
         </div>
-        <div class="hero-slider-nav">
-          <button class="hero-nav-btn" onclick="slideHero(-1)" aria-label="Sebelumnya">&#8249;</button>
-          <button class="hero-nav-btn" onclick="slideHero(1)" aria-label="Berikutnya">&#8250;</button>
+        <div class="hero-nav">
+          <button class="hero-nav-btn" onclick="slideHero(-1)">&#8249;</button>
+          <button class="hero-nav-btn" onclick="slideHero(1)">&#8250;</button>
         </div>
       </div>
-      <div class="hero-slider-dots" id="heroDots"></div>
-      <div class="hero-badge">
-        <span>9</span>Menu<br>Pilihan
-      </div>
+      <div class="hero-dots" id="heroDots"></div>
     </div>
   </div>
 </section>
 
-<!-- BRAND INTRO -->
-<section id="intro">
+<!-- ===== CATEGORY NAV ===== -->
+<div class="cat-nav">
+  <div class="cat-nav-inner">
+    <button class="cat-tab active" onclick="scrollToSection('food', this)">Food</button>
+    <button class="cat-tab" onclick="scrollToSection('beverage', this)">Beverage</button>
+    <button class="cat-tab" onclick="scrollToSection('packages', this)">Package</button>
+  </div>
+</div>
+
+<!-- ===== FOOD SECTION ===== -->
+<section id="food">
   <div class="container">
-    <div class="intro-inner">
-      <div class="intro-text fade-in">
-        <p class="section-label">Tentang Kami</p>
-        <h2>Kenalan dengan SA.TOEAN</h2>
-        <p>
-          Setiap hidangan punya cerita, setiap rasa punya kenangan. SA.TOEAN hadir membawa aneka sajian Nusantara dalam cara yang lebih praktis. Karena menikmati makanan enak tidak harus selalu dimulai dari dapur yang sibuk.
-        </p>
-        <p>
-          Kami meracik sajian khas Indonesia dengan cita rasa autentik, dikemas dalam frozen food yang siap saji - cocok untuk keluarga, pekerja, anak kos, dan siapa saja yang ingin makan enak tanpa ribet.
-        </p>
-        <div class="intro-stats">
-          <div class="intro-stat"><div class="num">9</div><div class="lbl">Menu Pilihan</div></div>
-          <div class="intro-stat"><div class="num">3</div><div class="lbl">Paket Hemat</div></div>
-          <div class="intro-stat"><div class="num">3</div><div class="lbl">Cara Saji</div></div>
-        </div>
-      </div>
-      <div class="intro-img-col fade-in" style="transition-delay:.15s">
-        <div class="img-tall">
-          <img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo SA.TOEAN" loading="lazy" />
-        </div>
-        <div class="img-sq">
-          <img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan SA.TOEAN" loading="lazy" />
-        </div>
-        <div class="img-sq">
-          <img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur SA.TOEAN" loading="lazy" />
-        </div>
-      </div>
+    <div class="section-header fade-up">
+      <p class="label">Frozen Food</p>
+      <h2>Menu Andalan SA.TOEAN</h2>
+      <p>Sajian Nusantara autentik, dikemas praktis — tinggal siapkan dan nikmati.</p>
     </div>
+    <div class="filter-tabs" id="foodFilters">
+      <button class="filter-tab active" onclick="filterFood('all',this)">Semua</button>
+      <button class="filter-tab" onclick="filterFood('protein',this)">Protein</button>
+      <button class="filter-tab" onclick="filterFood('sayur',this)">Sayur</button>
+      <button class="filter-tab" onclick="filterFood('sambal',this)">Sambal</button>
+    </div>
+    <div class="products-grid" id="foodGrid"></div>
   </div>
 </section>
 
-<!-- CATALOG -->
-<section id="catalog">
+<!-- ===== BEVERAGE SECTION ===== -->
+<section id="beverage" style="background:var(--linen);">
   <div class="container">
-    <div class="catalog-header fade-in">
-      <p class="section-label">Produk Kami</p>
-      <h2>Macam Rasa SA.TOEAN</h2>
-      <p>Pilih lauk favoritmu - semua siap menemani nasi hangatmu.</p>
+    <div class="section-header fade-up">
+      <p class="label">Ready To Drink</p>
+      <h2>Minuman SA.TOEAN</h2>
+      <p>Tersedia dalam berbagai ukuran — untuk dinikmati sendiri atau berbagi.</p>
     </div>
+    <div class="products-grid" id="bevGrid" style="grid-template-columns:repeat(3,1fr);"></div>
+  </div>
+</section>
 
-    <div class="catalog-tabs" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" onclick="filterProducts('all', this)">Semua</button>
-      <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('protein', this)">Protein</button>
-      <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('sayur', this)">Sayur</button>
-      <button class="tab-btn" role="tab" aria-selected="false" onclick="filterProducts('sambal', this)">Sambal</button>
-    </div>
-
-    <div class="products-grid" id="productsGrid" role="list">
-
-      <article class="product-card fade-in" data-category="protein" role="listitem">
-        <div class="product-img"><img src="img/ayam-taichan.png" alt="Ayam Taichan SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Ayam Taichan</h3>
-          <p class="product-desc">Kapan lagi bisa makan sate taichan sepraktis ini.</p>
-          <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('ayam_taichan')" aria-label="Pesan Ayam Taichan">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.05s">
-        <div class="product-img"><img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Tongkol Sambal Matah</h3>
-          <p class="product-desc">Gurih cakalang, segar pedasnya matah, bikin nambah nasi!</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('tongkol_sambal_matah')" aria-label="Pesan Tongkol Sambal Matah">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.1s">
-        <div class="product-img"><img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Oseng Bawang Teri Medan</h3>
-          <p class="product-desc">Yang lagi viral di kalangan pecinta bawang, siap nagih!</p>
-          <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('oseng_bawang_teri_medan')" aria-label="Pesan Oseng Bawang Teri Medan">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.15s">
-        <div class="product-img"><img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Cumi Asin Lombok Ijo</h3>
-          <p class="product-desc">Klasik but legend. Apa sih yang nggak cocok sama lombok ijo?</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('cumi_asin_lombok_ijo')" aria-label="Pesan Cumi Asin Lombok Ijo">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.2s">
-        <div class="product-img"><img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Sate Lilit Ayam <small style="font-size:.8em;color:var(--text-lt)">(3 pcs)</small></h3>
-          <p class="product-desc">Tusuknya aja pakai sereh, kebayang nggak wangi dan gurihnya?</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('sate_lilit_ayam')" aria-label="Pesan Sate Lilit Ayam">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="protein" role="listitem" style="transition-delay:.25s">
-        <div class="product-img"><img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Teri Kacang SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Protein</p>
-          <h3 class="product-name">Kering Tempe Teri Kacang</h3>
-          <p class="product-desc">Ini sih sudah tidak perlu diragukan lagi.</p>
-          <div class="product-footer">
-            <span class="product-price">Rp18.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('kering_tempe_teri_kacang')" aria-label="Pesan Kering Tempe Teri Kacang">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- SAYUR -->
-      <article class="product-card fade-in" data-category="sayur" role="listitem" style="transition-delay:.3s">
-        <div class="product-img"><img src="img/cah-tauge-kulit-ayam.png" alt="Cah Tauge Kulit Ayam SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Sayur</p>
-          <h3 class="product-name">Cah Tauge Kulit Ayam</h3>
-          <p class="product-desc">Simple tapi combo maut buat nasi.</p>
-          <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('cah_tauge_kulit_ayam')" aria-label="Pesan Cah Tauge Kulit Ayam">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="sayur" role="listitem" style="transition-delay:.35s">
-        <div class="product-img"><img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Sayur</p>
-          <h3 class="product-name">Tumis Brokoli Ayam</h3>
-          <p class="product-desc">Biar ada varian ijo-ijonya.</p>
-          <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('tumis_brokoli_ayam')" aria-label="Pesan Tumis Brokoli Ayam">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <article class="product-card fade-in" data-category="sayur" role="listitem" style="transition-delay:.4s">
-        <div class="product-img"><img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Sayur</p>
-          <h3 class="product-name">Pepes Telur Jamur</h3>
-          <p class="product-desc">Telur dan jamur dikukus menggunakan daun pisang.</p>
-          <div class="product-footer">
-            <span class="product-price">Rp16.500</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('pepes_telur_jamur')" aria-label="Pesan Pepes Telur Jamur">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- SAMBAL -->
-      <article class="product-card fade-in" data-category="sambal" role="listitem" style="transition-delay:.45s">
-        <div class="product-img"><img src="img/sambal-matah.png" alt="Sambal Matah SA.TOEAN" loading="lazy" /></div>
-        <div class="product-body">
-          <p class="product-category">Sambal</p>
-          <h3 class="product-name">Sambal Matah</h3>
-          <p class="product-desc">Segarnya bawang, daun jeruk, serai, dan cabai, bikin setiap suapan makin seru!</p>
-          <div class="product-footer">
-            <span class="product-price">Rp4.000</span>
-            <a class="btn-order-sm" href="#order" onclick="orderItem('sambal_matah')" aria-label="Pesan Sambal Matah">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Pesan
-            </a>
-          </div>
-        </div>
-      </article>
-
-      </div><!-- /products-grid -->
+<!-- ===== PACKAGE SECTION ===== -->
 <section id="packages">
   <div class="container">
-    <div class="pkg-header fade-in">
-      <p class="section-label" style="color:rgba(196,149,106,.9)">Paket Hemat</p>
-      <h2>PAKET BERSA.TOE</h2>
-      <p class="sub">Sudah pasti lebih hemat!</p>
-      <p>Protein dan sayur Bersa.toe. Mereka berdua sebenarnya ditakdirkan untuk berada di atas satoe piring yang sama.</p>
+    <div class="section-header fade-up">
+      <p class="label">Paket Hemat</p>
+      <h2>Paket Bersa.toe</h2>
+      <p style="color:rgba(255,255,255,.5)">Kombinasi terbaik, harga lebih hemat. Protein dan sayur yang ditakdirkan bersama.</p>
     </div>
-
-    <div class="packages-grid">
-      <!-- BERSA.TOE A -->
-      <div class="pkg-card pkg-card-a fade-in" style="transition-delay:.05s">
-        <p class="pkg-name">BERSA.TOE A</p>
-        <p class="pkg-isi">9 menu Bersa.toe - cobain semuanya!</p>
-        <div class="pkg-price-wrap">
-          <p class="pkg-price-normal">Rp155.000</p>
-          <p class="pkg-price-promo">Rp145.000</p>
-        </div>
-        <div class="pkg-bonus">
-          &#127873; FREE THERMAL BAG<br><span style="font-size:10px;opacity:.8">selama persediaan masih ada</span>
-        </div>
-        <a class="btn-pkg" href="#order" onclick="orderItem('paket_a')" aria-label="Order Paket A">ORDER PAKET A</a>
-      </div>
-
-      <!-- BERSA.TOE B -->
-      <div class="pkg-card pkg-card-b fade-in" style="transition-delay:.1s">
-        <p class="pkg-name">BERSA.TOE B</p>
-        <p class="pkg-isi">3 Protein + 2 Sayur</p>
-        <div class="pkg-price-wrap">
-          <p class="pkg-price-normal">Rp87.000</p>
-          <p class="pkg-price-promo">Rp80.000</p>
-        </div>
-        <div class="pkg-recs">
-          <p class="pkg-recs-label">Rekomendasi Rasa</p>
-          <ul>
-            <li>Oseng Bawang Teri Medan</li>
-            <li>Cumi Asin Lombok Ijo</li>
-            <li>Ayam Taichan</li>
-            <li>Tumis Brokoli Ayam</li>
-            <li>Pepes Telur Jamur</li>
-          </ul>
-        </div>
-        <a class="btn-pkg" href="#order" onclick="orderItem('paket_b')" aria-label="Order Paket B">ORDER PAKET B</a>
-      </div>
-
-      <!-- BERSA.TOE C -->
-      <div class="pkg-card pkg-card-c fade-in" style="transition-delay:.15s">
-        <p class="pkg-name">BERSA.TOE C</p>
-        <p class="pkg-isi">2 Protein + 1 Sayur</p>
-        <div class="pkg-price-wrap">
-          <p class="pkg-price-normal">Rp53.000</p>
-          <p class="pkg-price-promo">Rp50.000</p>
-        </div>
-        <div class="pkg-recs">
-          <p class="pkg-recs-label">Rekomendasi Rasa</p>
-          <ul>
-            <li>Sate Lilit Ayam</li>
-            <li>Tongkol Sambal Matah</li>
-            <li>Cah Tauge Kulit Ayam</li>
-          </ul>
-        </div>
-        <a class="btn-pkg" href="#order" onclick="orderItem('paket_c')" aria-label="Order Paket C">ORDER PAKET C</a>
-      </div>
-    </div>
+    <div class="pkg-grid" id="pkgGrid"></div>
   </div>
 </section>
 
-<!-- WHY -->
+<!-- ===== WHY ===== -->
 <section id="why">
   <div class="container">
-    <div class="why-header fade-in">
-      <p class="section-label">Keunggulan</p>
+    <div class="section-header fade-up" style="text-align:center;">
+      <p class="label">Kenapa SA.TOEAN</p>
       <h2>Enak Nggak Harus Ribet.</h2>
     </div>
     <div class="why-grid">
-      <div class="why-card fade-in">
-        <div class="why-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <div class="why-card fade-up">
+        <div class="why-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8923A" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
-        <div class="why-text">
-          <h3>Praktis</h3>
-          <p>Tidak perlu repot menyiapkan bahan dan bumbu dari awal. SA.TOEAN sudah siap untukmu.</p>
-        </div>
+        <h3>Praktis</h3>
+        <p>Tidak perlu menyiapkan bahan dari awal. Tinggal siapkan dan sajikan dalam menit.</p>
       </div>
-      <div class="why-card fade-in" style="transition-delay:.08s">
-        <div class="why-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div class="why-card fade-up" style="transition-delay:.08s">
+        <div class="why-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8923A" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
-        <div class="why-text">
-          <h3>Pilihan Beragam</h3>
-          <p>Aneka lauk dan sayur dengan cita rasa Nusantara yang autentik - 9 menu siap pilih.</p>
-        </div>
+        <h3>Premium</h3>
+        <p>Dibuat dari bahan pilihan dengan cita rasa autentik Nusantara yang tidak dikompromikan.</p>
       </div>
-      <div class="why-card fade-in" style="transition-delay:.16s">
-        <div class="why-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <div class="why-card fade-up" style="transition-delay:.16s">
+        <div class="why-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8923A" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
-        <div class="why-text">
-          <h3>Fleksibel</h3>
-          <p>Bisa disajikan dengan beberapa metode pemanasan - rebus, tumis, atau microwave.</p>
-        </div>
+        <h3>Fleksibel</h3>
+        <p>Bisa disajikan dengan cara rebus, tumis, atau microwave sesuai kebutuhan.</p>
       </div>
-      <div class="why-card fade-in" style="transition-delay:.24s">
-        <div class="why-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <div class="why-card fade-up" style="transition-delay:.24s">
+        <div class="why-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C8923A" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <div class="why-text">
-          <h3>Siap Dinikmati</h3>
-          <p>Solusi praktis untuk menemani aktivitas sehari-hari - cocok buat keluarga, pekerja, maupun anak kos.</p>
-        </div>
+        <h3>Terpercaya</h3>
+        <p>Produk hygenis, dikemas rapi, dan siap dikirim ke seluruh wilayah Indonesia.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- HOW TO SERVE -->
-<section id="howto">
-  <div class="container">
-    <div class="howto-header fade-in">
-      <p class="section-label">Cara Penyajian</p>
-      <h2>Semudah Itu Menikmati SA.TOEAN</h2>
-      <p>Tiga cara gampang untuk menikmati SA.TOEAN kapan saja dan di mana saja.</p>
-    </div>
-
-    <div class="methods-grid">
-      <div class="method-card fade-in">
-        <div class="method-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18M3 11c0-4.4 3.6-8 8-8h2c4.4 0 8 3.6 8 8M3 11v5a2 2 0 002 2h14a2 2 0 002-2v-5M8 21h8"/></svg>
-        </div>
-        <h3 class="method-title">A. Rebus</h3>
-        <ol class="method-steps">
-          <li><span class="step-num">1</span>Pilih menu favorit.</li>
-          <li><span class="step-num">2</span>Panaskan air hingga mendidih.</li>
-          <li><span class="step-num">3</span>Masukkan SA.TOEAN beserta kemasan ke dalam air mendidih selama 2 menit jika tidak beku, atau 10 menit jika masih beku.</li>
-          <li><span class="step-num">4</span>Buka kemasan dan sajikan.</li>
-        </ol>
-      </div>
-
-      <div class="method-card fade-in" style="transition-delay:.1s">
-        <div class="method-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6-6-2.7-6-6z"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        </div>
-        <h3 class="method-title">B. Tumis</h3>
-        <ol class="method-steps">
-          <li><span class="step-num">1</span>Pilih menu favorit.</li>
-          <li><span class="step-num">2</span>Jika beku, rendam kemasan dengan air panas selama 2 menit atau diamkan 5 menit pada suhu ruang.</li>
-          <li><span class="step-num">3</span>Keluarkan produk dari kemasan.</li>
-          <li><span class="step-num">4</span>Tumis hingga panas dan sajikan.</li>
-        </ol>
-      </div>
-
-      <div class="method-card fade-in" style="transition-delay:.2s">
-        <div class="method-icon" aria-hidden="true">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 8h10M7 12h4"/></svg>
-        </div>
-        <h3 class="method-title">C. Microwave</h3>
-        <ol class="method-steps">
-          <li><span class="step-num">1</span>Pilih menu favorit.</li>
-          <li><span class="step-num">2</span>Buka kemasan dan tuangkan ke wadah microwave-safe.</li>
-          <li><span class="step-num">3</span>Gunakan mode defrost jika masih beku.</li>
-          <li><span class="step-num">4</span>Jika sudah tidak beku, panaskan selama 1-2 menit.</li>
-          <li><span class="step-num">5</span>Sajikan.</li>
-        </ol>
-      </div>
-    </div>
-
-    <div class="howto-tip fade-in">
-      <span class="tip-icon" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5C4033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      </span>
-      <p>
-        <strong>Tips SA.TOEAN:</strong> Keluarkan SA.TOEAN dari freezer pada malam hari dan letakkan di chiller bawah agar tidak beku. Pagi hari produk lebih siap diproses.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ORDER FORM -->
-<section id="order" style="background:var(--green);padding:72px 0;">
-  <div class="container">
-    <div class="fade-in" style="text-align:center;margin-bottom:48px;">
-      <p class="section-label" style="color:rgba(196,149,106,.9)">Pemesanan</p>
-      <h2 style="color:var(--white);font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px;">Sudah Tahu Mau Makan Apa Hari Ini?</h2>
-      <p style="color:rgba(255,255,255,.75);max-width:480px;margin:0 auto;">Isi form di bawah - pesananmu langsung masuk ke WhatsApp kami dan tercatat otomatis.</p>
-    </div>
-
-    <div class="oform fade-in">
-
-      <!-- DATA PEMESAN -->
-      <div class="oform-section">
-        <h3 class="oform-title">Data Pemesan</h3>
-        <div class="oform-row">
-          <div class="oform-group">
-            <label for="f-nama">Nama Lengkap *</label>
-            <input type="text" id="f-nama" placeholder="Contoh: Budi Santoso" />
-          </div>
-          <div class="oform-group">
-            <label for="f-hp">Nomor HP / WhatsApp *</label>
-            <input type="tel" id="f-hp" placeholder="Contoh: 08123456789" />
-          </div>
-        </div>
-        <div class="oform-group">
-          <label for="f-alamat">Alamat Lengkap *</label>
-          <input type="text" id="f-alamat" placeholder="Contoh: Jl. Merdeka No.10, Kebayoran Baru" />
-        </div>
-      </div>
-
-      <!-- CEK ONGKIR - hidden sementara -->
-      <div class="oform-section" style="display:none;">
-        <h3 class="oform-title">Cek Ongkir</h3>
-        <p class="oform-sub">Pilih kota tujuan dan kurir untuk estimasi ongkos kirim dari Surabaya</p>
-        <div class="oform-row">
-          <div class="oform-group">
-            <label for="f-kota">Kota Tujuan *</label>
-            <input type="text" id="f-kota" placeholder="Ketik nama kota..." oninput="searchKota(this.value)" autocomplete="off" />
-            <div id="kotaSuggest" class="kota-suggest" style="display:none;"></div>
-            <input type="hidden" id="f-kota-id" />
-          </div>
-          <div class="oform-group">
-            <label for="f-kurir">Kurir</label>
-            <select id="f-kurir">
-              <option value="jne">JNE</option>
-              <option value="jnt">J&T Express</option>
-              <option value="pos">POS Indonesia</option>
-              <option value="tiki">TIKI</option>
-              <option value="sicepat">SiCepat</option>
-              <option value="anteraja">Anteraja</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn-cek-ongkir" id="btnCekOngkir" onclick="cekOngkir()">
-          Cek Ongkir
-        </button>
-        <div id="ongkirResult" style="display:none;margin-top:16px;"></div>
-      </div>
-
-      <!-- MENU SATUAN -->
-      <div class="oform-section">
-        <h3 class="oform-title">Pilih Menu Satuan</h3>
-        <p class="oform-sub">Atur jumlah yang kamu inginkan</p>
-        <div class="omenu-grid">
-
-          <div class="omenu-item" data-price="16500" data-key="ayam_taichan" data-label="Ayam Taichan">
-            <img src="img/ayam-taichan.png" alt="Ayam Taichan" />
-            <div class="omenu-info"><span class="omenu-name">Ayam Taichan</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="18000" data-key="tongkol_sambal_matah" data-label="Tongkol Sambal Matah">
-            <img src="img/tongkol-sambal-matah.png" alt="Tongkol Sambal Matah" />
-            <div class="omenu-info"><span class="omenu-name">Tongkol Sambal Matah</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="16500" data-key="oseng_bawang_teri_medan" data-label="Oseng Bawang Teri Medan">
-            <img src="img/oseng-bawang-teri-medan.png" alt="Oseng Bawang Teri Medan" />
-            <div class="omenu-info"><span class="omenu-name">Oseng Bawang Teri Medan</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="18000" data-key="cumi_asin_lombok_ijo" data-label="Cumi Asin Lombok Ijo">
-            <img src="img/cumi-asin-lombok-ijo.png" alt="Cumi Asin Lombok Ijo" />
-            <div class="omenu-info"><span class="omenu-name">Cumi Asin Lombok Ijo</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="18000" data-key="sate_lilit_ayam" data-label="Sate Lilit Ayam (3 pcs)">
-            <img src="img/sate-lilit-ayam.png" alt="Sate Lilit Ayam" />
-            <div class="omenu-info"><span class="omenu-name">Sate Lilit Ayam (3 pcs)</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="18000" data-key="kering_tempe_teri_kacang" data-label="Kering Tempe Teri Kacang">
-            <img src="img/kering-tempe-teri-kacang.png" alt="Kering Tempe Teri Kacang" />
-            <div class="omenu-info"><span class="omenu-name">Kering Tempe Teri Kacang</span><span class="omenu-price">Rp18.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="16500" data-key="cah_tauge_kulit_ayam" data-label="Cah Tauge Kulit Ayam">
-            <img src="img/cah-tauge-kulit-ayam.png" alt="Cah Tauge Kulit Ayam" />
-            <div class="omenu-info"><span class="omenu-name">Cah Tauge Kulit Ayam</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="16500" data-key="tumis_brokoli_ayam" data-label="Tumis Brokoli Ayam">
-            <img src="img/tumis-brokoli-ayam.png" alt="Tumis Brokoli Ayam" />
-            <div class="omenu-info"><span class="omenu-name">Tumis Brokoli Ayam</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="16500" data-key="pepes_telur_jamur" data-label="Pepes Telur Jamur">
-            <img src="img/pepes-telur-jamur.png" alt="Pepes Telur Jamur" />
-            <div class="omenu-info"><span class="omenu-name">Pepes Telur Jamur</span><span class="omenu-price">Rp16.500</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="omenu-item" data-price="4000" data-key="sambal_matah" data-label="Sambal Matah">
-            <img src="img/sambal-matah.png" alt="Sambal Matah" />
-            <div class="omenu-info"><span class="omenu-name">Sambal Matah</span><span class="omenu-price">Rp4.000</span></div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- PAKET -->
-      <div class="oform-section">
-        <h3 class="oform-title">Atau Pilih Paket Bersa.toe</h3>
-        <p class="oform-sub">Bisa dikombinasikan dengan menu satuan di atas</p>
-        <div class="opaket-grid">
-
-          <div class="opaket-item" data-price="145000" data-key="paket_a" data-label="Paket Bersa.toe A">
-            <div class="opaket-info">
-              <span class="opaket-name">BERSA.TOE A</span>
-              <span class="opaket-desc">9 menu lengkap + Free Thermal Bag</span>
-              <span class="opaket-price">Rp145.000</span>
-            </div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="opaket-item" data-price="80000" data-key="paket_b" data-label="Paket Bersa.toe B">
-            <div class="opaket-info">
-              <span class="opaket-name">BERSA.TOE B</span>
-              <span class="opaket-desc">3 Protein + 2 Sayur</span>
-              <span class="opaket-price">Rp80.000</span>
-            </div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-          <div class="opaket-item" data-price="50000" data-key="paket_c" data-label="Paket Bersa.toe C">
-            <div class="opaket-info">
-              <span class="opaket-name">BERSA.TOE C</span>
-              <span class="opaket-desc">2 Protein + 1 Sayur</span>
-              <span class="opaket-price">Rp50.000</span>
-            </div>
-            <div class="oqty"><button type="button" onclick="chQty(this,-1)">-</button><input class="oqty-val" type="number" value="0" min="0" readonly /><button type="button" onclick="chQty(this,1)">+</button></div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- CATATAN -->
-      <div class="oform-section">
-        <div class="oform-group">
-          <label for="f-catatan">Catatan (opsional)</label>
-          <textarea id="f-catatan" rows="3" placeholder="Contoh: tanpa pedas, kirim sore hari, dll."></textarea>
-        </div>
-      </div>
-
-      <!-- SUMMARY -->
-      <div class="oform-summary">
-        <div class="osum-row"><span>Total Item</span><span id="oSumItem">0 item</span></div>
-        <div class="osum-row osum-total"><span>Total Harga</span><span id="oSumHarga">Rp0</span></div>
-      </div>
-
-      <!-- ERROR MSG -->
-      <div id="oFormError" style="display:none;background:rgba(194,97,74,.2);border:1px solid #C2614A;border-radius:10px;padding:12px 16px;color:#ffcfc4;font-size:13px;margin-bottom:16px;"></div>
-
-      <!-- SUBMIT -->
-      <button type="button" id="oBtnSubmit" class="obtn-submit" onclick="submitOrder()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-        KIRIM ORDER VIA WHATSAPP
-      </button>
-      <p style="text-align:center;color:rgba(255,255,255,.45);font-size:12px;margin-top:12px;">Pesananmu akan tercatat otomatis dan diteruskan ke WhatsApp SA.TOEAN</p>
-
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
+<!-- ===== FOOTER ===== -->
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-logo">SA.TOEAN</div>
-      <p class="footer-tagline">"Setiap Rasa Punya Cerita"</p>
-      <div class="footer-links">
-        <a class="footer-link" href="https://www.instagram.com/sa.toean" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          @sa.toean
+      <div class="footer-brand">
+        <div class="logo">SA.TOEAN</div>
+        <div class="tagline">"Setiap Rasa Punya Cerita"</div>
+        <p>Frozen food premium dan minuman ready to drink dengan cita rasa Nusantara yang autentik.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Katalog</h4>
+        <a href="#food">Food</a>
+        <a href="#beverage">Beverage</a>
+        <a href="#packages">Package</a>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <a href="https://wa.me/6281578427171" target="_blank">+62 815-7842-7171</a>
+        <a href="https://instagram.com/sa.toean" target="_blank">@sa.toean</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&#169; 2026 SA.TOEAN. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="https://instagram.com/sa.toean" target="_blank" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         </a>
-        <a class="footer-link" href="https://wa.me/6281578427171" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          +62 815-7842-7171
+        <a href="https://wa.me/6281578427171" target="_blank" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </a>
       </div>
-      <p class="footer-copy">&#169; 2026 SA.TOEAN. Semua rasa punya cerita.</p>
     </div>
   </div>
 </footer>
 
-<!-- FLOATING WA - dihapus -->
+<!-- ===== CART ===== -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h3>Keranjang</h3>
+    <button class="cart-close" onclick="toggleCart()">&#x2715;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Keranjang masih kosong</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-val" id="cartTotal">Rp0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order via WhatsApp
+    </button>
+  </div>
+</div>
 
 <script>
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
+// =============================================
+// DATA KATALOG (Admin: edit di sini)
+// =============================================
+const FOOD = [
+  { id:'fd-001', name:'Ayam Taichan',           cat:'protein', desc:'Kapan lagi bisa makan sate taichan sepraktis ini.',                         price:16500, img:'img/fd-001-ayam-taichan.png',             status:'ready' },
+  { id:'fd-008', name:'Tongkol Sambal Matah',   cat:'protein', desc:'Gurih cakalang bertemu segar pedasnya matah — bikin nambah nasi!',           price:18000, img:'img/fd-008-tongkol-sambal-matah.png',      status:'ready' },
+  { id:'fd-003', name:'Cumi Asin Lombok Ijo',   cat:'protein', desc:'Klasik but legend. Apa sih yang nggak cocok sama lombok ijo?',               price:18000, img:'img/fd-003-cumi-asin-lombok-ijo.png',       status:'ready' },
+  { id:'fd-005', name:'Oseng Bawang Teri Medan',cat:'protein', desc:'Viral di kalangan pecinta bawang — sekali coba, pasti nagih.',               price:16500, img:'img/fd-005-oseng-bawang-teri-medan.png',    status:'ready' },
+  { id:'fd-007', name:'Sate Lilit Ayam',         cat:'protein', desc:'Tusuknya pakai sereh, kebayang nggak wangi dan gurihnya?',                   price:18000, img:'img/fd-007-sate-lilit-ayam.png',            status:'ready', note:'3 pcs' },
+  { id:'fd-004', name:'Kering Tempe Teri Kacang',cat:'protein', desc:'Kombinasi gurih dan renyah yang sudah teruji menemani nasi putih panas.',    price:18000, img:'img/fd-004-kering-tempe-kacang-teri.png',   status:'ready' },
+  { id:'fd-006', name:'Pepes Telur Jamur',       cat:'protein', desc:'Dikukus dalam daun pisang, aroma dan rasanya bikin kangen masakan rumah.',   price:16500, img:'img/fd-006-pepes-telur-jamur.png',          status:'ready' },
+  { id:'fd-009', name:'Tumis Bakso Jamur',       cat:'protein', desc:'Paduan bakso kenyal dan jamur lembut dalam bumbu tumis yang menggugah selera.',price:18000, img:'img/fd-009-tumis-bakso-jamur.jpg',          status:'ready' },
+  { id:'fd-010', name:'Ayam Kukus Jahe',         cat:'protein', desc:'Ayam lembut dengan hangatnya jahe segar — comfort food yang sesungguhnya.',  price:18000, img:'img/fd-010-ayam-kukus-jahe.jpg',            status:'ready' },
+  { id:'fd-002', name:'Cah Tauge Kulit Ayam',   cat:'sayur',   desc:'Simple tapi combo maut — crunch tauge bertemu gurihnya kulit ayam.',         price:16500, img:'img/fd-002-cah-tauge-kulit-ayam.png',       status:'ready' },
+  { id:'fd-012', name:'Tumis Brokoli Ayam',      cat:'sayur',   desc:'Brokoli segar bertemu potongan ayam dalam tumisan ringan nan lezat.',        price:16000, img:'img/fd-012-tumis-brokoli-ayam.png',         status:'ready' },
+  { id:'fd-011', name:'Dimsum Sawi Putih',       cat:'sayur',   desc:'Dimsum lembut dengan isian sawi putih segar yang menggoda selera.',          price:12000, img:'img/fd-011-dimsum-sawi-putih.jpg',          status:'ready' },
+  { id:'fd-013', name:'Tumis Jagung Pakcoy',     cat:'sayur',   desc:'Manis jagung berpadu segarnya pakcoy dalam tumisan yang sehat dan lezat.',   price:11000, img:'img/fd-013-tumis-jagung-pakcoy.jpg',        status:'ready' },
+  { id:'fd-014', name:'Tumis Jamur Wortel',      cat:'sayur',   desc:'Jamur kenyal dan wortel manis dalam bumbu tumis yang ringan dan bergizi.',   price:12000, img:'img/fd-014-tumis-jamur-wortel.jpg',         status:'ready' },
+  { id:'fd-015', name:'Sambal Bawang',           cat:'sambal',  desc:'Pedasnya bawang merah dan cabai rawit yang bikin setiap suapan semakin hidup.',price:4000, img:'img/fd-015-sambal-bawang.png',             status:'ready' },
+  { id:'fd-016', name:'Sambal Matah',            cat:'sambal',  desc:'Segar, pedas, dan wangi — serai, daun jeruk, dan cabai dalam satu sajian.',  price:4000,  img:'img/fd-016-sambal-matah.png',              status:'ready' },
+];
 
-  hamburger.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
-    hamburger.setAttribute('aria-expanded', isOpen);
+const BEVERAGE = [
+  {
+    id:'bv-001', name:'Coffee Americano', cat:'coffee',
+    desc:'Espresso bold dengan kesegaran air dingin — simple, tegas, memuaskan.',
+    img:'img/bv-001-coffee-americano.jpg', status:'ready',
+    sizes:[
+      {label:'150ml', price:10000},{label:'200ml', price:15000},
+      {label:'500ml', price:50000},{label:'1000ml', price:80000}
+    ]
+  },
+  {
+    id:'bv-002', name:'Coffee Latte Aren', cat:'coffee',
+    desc:'Espresso creamy berpadu manisnya gula aren Nusantara — paduan sempurna.',
+    img:'img/bv-002-coffee-latte-aren.jpg', status:'ready',
+    sizes:[
+      {label:'150ml', price:10000},{label:'200ml', price:15000},
+      {label:'500ml', price:50000},{label:'1000ml', price:80000}
+    ]
+  },
+  {
+    id:'bv-003', name:'Coffee Latte Pistachio', cat:'coffee',
+    desc:'Latte premium dengan aroma pistachio yang khas — elegan di setiap tegukan.',
+    img:'img/bv-003-coffee-latte-pistachio.jpg', status:'ready',
+    sizes:[
+      {label:'150ml', price:10000},{label:'200ml', price:15000},
+      {label:'500ml', price:50000},{label:'1000ml', price:80000}
+    ]
+  },
+  {
+    id:'bv-004', name:'Roasted Milk Tea', cat:'tea',
+    desc:'Teh dengan sentuhan roasted yang deep dan creamy susu yang lembut.',
+    img:'img/bv-004-roasted-milktea.jpg', status:'ready',
+    sizes:[
+      {label:'150ml', price:10000},{label:'250ml', price:15000},
+      {label:'500ml', price:50000},{label:'1000ml', price:80000}
+    ]
+  },
+  {
+    id:'bv-005', name:'Matcha Latte', cat:'matcha',
+    desc:'Matcha premium Jepang bertemu susu segar — kaya antioksidan, kaya rasa.',
+    img:'img/bv-005-matcha-latte.jpg', status:'ready',
+    sizes:[
+      {label:'150ml', price:10000},{label:'250ml', price:15000},
+      {label:'500ml', price:50000},{label:'1000ml', price:80000}
+    ]
+  },
+];
+
+const PACKAGES = [
+  {
+    id:'pk-001', name:'BERSA.TOE A',
+    isi:'9 menu lengkap — semua rasa SA.TOEAN dalam satu paket.',
+    priceNormal:155000, pricePromo:145000,
+    bonus:'FREE Thermal Bag',
+    img:null, status:'ready'
+  },
+  {
+    id:'pk-002', name:'BERSA.TOE B',
+    isi:'3 Protein + 2 Sayur pilihan terbaik SA.TOEAN.',
+    priceNormal:87000, pricePromo:80000,
+    bonus:null,
+    img:null, status:'ready'
+  },
+  {
+    id:'pk-003', name:'BERSA.TOE C',
+    isi:'2 Protein + 1 Sayur — cocok untuk yang baru mau coba.',
+    priceNormal:53000, pricePromo:50000,
+    bonus:null,
+    img:null, status:'ready'
+  },
+];
+
+const WA = '6281578427171';
+
+// =============================================
+// CART STATE
+// =============================================
+let cart = [];
+
+function addToCart(id, name, price, img, sub='') {
+  const idx = cart.findIndex(i => i.id === id + sub);
+  if (idx >= 0) {
+    cart[idx].qty++;
+  } else {
+    cart.push({ id: id+sub, name, price, img, sub, qty:1 });
+  }
+  renderCart();
+  // Flash badge
+  const badge = document.getElementById('cartBadge');
+  badge.style.transform = 'scale(1.4)';
+  setTimeout(() => badge.style.transform = '', 200);
+}
+
+function changeQty(cartId, delta) {
+  const idx = cart.findIndex(i => i.id === cartId);
+  if (idx < 0) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  renderCart();
+}
+
+function removeItem(cartId) {
+  cart = cart.filter(i => i.id !== cartId);
+  renderCart();
+}
+
+function renderCart() {
+  const container = document.getElementById('cartItems');
+  const badge = document.getElementById('cartBadge');
+  const totalEl = document.getElementById('cartTotal');
+
+  const totalQty = cart.reduce((s,i) => s+i.qty, 0);
+  const totalHarga = cart.reduce((s,i) => s+(i.price*i.qty), 0);
+
+  badge.textContent = totalQty;
+  badge.classList.toggle('show', totalQty > 0);
+  totalEl.textContent = 'Rp' + totalHarga.toLocaleString('id-ID');
+
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Keranjang masih kosong</p></div>`;
+    return;
+  }
+
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img">
+        <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" />
+      </div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        ${item.sub ? `<div class="cart-item-sub">${item.sub}</div>` : ''}
+        <div class="cart-item-ctrl">
+          <button class="qty-btn-sm" onclick="changeQty('${item.id}',-1)">-</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn-sm" onclick="changeQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <span class="cart-item-price">Rp${(item.price*item.qty).toLocaleString('id-ID')}</span>
+        <button class="cart-item-remove" onclick="removeItem('${item.id}')">&#x2715;</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  const lines = ['Halo SA.TOEAN, saya ingin order:', ''];
+  cart.forEach(item => {
+    lines.push(`- ${item.name}${item.sub ? ' ('+item.sub+')' : ''} x${item.qty} = Rp${(item.price*item.qty).toLocaleString('id-ID')}`);
   });
+  const total = cart.reduce((s,i) => s+(i.price*i.qty), 0);
+  lines.push('');
+  lines.push(`Total: Rp${total.toLocaleString('id-ID')}`);
+  lines.push('');
+  lines.push('Mohon konfirmasi ketersediaan dan proses pemesanan. Terima kasih!');
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+}
 
-  function closeMobileMenu() {
-    mobileMenu.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
-  }
+// =============================================
+// RENDER FOOD
+// =============================================
+function renderFood(filter='all') {
+  const grid = document.getElementById('foodGrid');
+  const items = filter === 'all' ? FOOD : FOOD.filter(f => f.cat === filter);
+  grid.innerHTML = items.map(p => `
+    <div class="prod-card fade-up">
+      <div class="prod-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'" />
+        <span class="prod-badge ${p.status==='ready'?'badge-ready':'badge-opo'}">${p.status==='ready'?'Ready':'On PO'}</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-cat">${p.cat}</div>
+        <div class="prod-name">${p.name}${p.note?` <small style="font-size:.75em;color:var(--text-lt)">(${p.note})</small>`:''}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-footer">
+          <span class="prod-price">Rp${p.price.toLocaleString('id-ID')}</span>
+          <button class="btn-add" onclick="addToCart('${p.id}','${p.name}',${p.price},'${p.img}')" title="Tambah ke keranjang">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUp();
+}
 
-  document.addEventListener('click', (e) => {
-    if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
-      closeMobileMenu();
-    }
-  });
+function filterFood(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderFood(cat);
+}
 
-  function filterProducts(category, btn) {
-    document.querySelectorAll('.tab-btn').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-    });
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    document.querySelectorAll('.product-card').forEach(card => {
-      card.style.display = (category === 'all' || card.dataset.category === category) ? '' : 'none';
-    });
-  }
+// =============================================
+// RENDER BEVERAGE
+// =============================================
+function renderBeverage() {
+  const grid = document.getElementById('bevGrid');
+  grid.innerHTML = BEVERAGE.map(b => `
+    <div class="bev-card fade-up">
+      <div class="bev-img">
+        <img src="${b.img}" alt="${b.name}" loading="lazy" onerror="this.style.display='none'" />
+        <span class="prod-badge ${b.status==='ready'?'badge-ready':'badge-opo'}">${b.status==='ready'?'Ready':'On PO'}</span>
+      </div>
+      <div class="bev-body">
+        <div class="bev-cat">${b.cat}</div>
+        <div class="bev-name">${b.name}</div>
+        <div class="bev-desc">${b.desc}</div>
+        <div class="bev-sizes">
+          ${b.sizes.map(s => `
+            <div class="bev-size-row">
+              <span class="bev-size-label">${s.label}</span>
+              <span class="bev-size-price">Rp${s.price.toLocaleString('id-ID')}</span>
+              <button class="bev-size-add" onclick="addToCart('${b.id}','${b.name}',${s.price},'${b.img}','${s.label}')" title="Tambah">+</button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUp();
+}
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-  // ============================================================
-  // HERO SLIDER
-  // ============================================================
-  var heroIdx = 0;
-  var heroTotal = document.querySelectorAll('.hero-slide').length;
-  var heroTimer;
-
-  // Buat dots
-  var dotsWrap = document.getElementById('heroDots');
-  for (var i = 0; i < heroTotal; i++) {
-    var d = document.createElement('button');
-    d.className = 'hero-dot' + (i === 0 ? ' active' : '');
-    d.setAttribute('aria-label', 'Slide ' + (i+1));
-    d.setAttribute('data-idx', i);
-    d.onclick = function() { goHero(parseInt(this.dataset.idx)); };
-    dotsWrap.appendChild(d);
-  }
-
-  function goHero(idx) {
-    heroIdx = (idx + heroTotal) % heroTotal;
-    document.getElementById('heroSlides').style.transform = 'translateX(-' + (heroIdx * 100) + '%)';
-    document.querySelectorAll('.hero-dot').forEach(function(d, i) {
-      d.classList.toggle('active', i === heroIdx);
-    });
-    clearInterval(heroTimer);
-    heroTimer = setInterval(function() { goHero(heroIdx + 1); }, 3500);
-  }
-
-  function slideHero(dir) { goHero(heroIdx + dir); }
-
-  // Auto play
-  heroTimer = setInterval(function() { goHero(heroIdx + 1); }, 3500);
-
-  // ============================================================
-  // CEK ONGKIR - Binderbyte
-  // ============================================================
-  const ONGKIR_URL = '/.netlify/functions/ongkir';
-  const ORIGIN_ID  = '498'; // Surabaya
-  var selectedOngkir = null;
-  var searchTimer;
-  var allCities = [];
-
-  async function loadAllCities() {
-    // Tidak perlu pre-load, search dilakukan saat user ketik
-  }
-  loadAllCities();
-
-  function searchKota(val) {
-    clearTimeout(searchTimer);
-    const suggest = document.getElementById('kotaSuggest');
-    if (val.length < 2) { suggest.style.display = 'none'; return; }
-
-    suggest.innerHTML = '<div class="kota-suggest-item">Mencari...</div>';
-    suggest.style.display = 'block';
-
-    searchTimer = setTimeout(async () => {
-      try {
-        const res = await fetch(ONGKIR_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'search', params: { keyword: val } })
-        });
-        const data = await res.json();
-
-        if (!data.value || data.value.length === 0) {
-          suggest.innerHTML = '<div class="kota-suggest-item" style="opacity:.6">Kota tidak ditemukan</div>';
-          return;
+// =============================================
+// RENDER PACKAGES
+// =============================================
+function renderPackages() {
+  const grid = document.getElementById('pkgGrid');
+  grid.innerHTML = PACKAGES.map(p => `
+    <div class="pkg-card fade-up">
+      <div class="pkg-img">
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" />`
+          : `<div class="pkg-img-placeholder">${p.name}</div>`
         }
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-name">${p.name}</div>
+        <div class="pkg-isi">${p.isi}</div>
+        <div class="pkg-price-wrap">
+          <div class="pkg-price-normal">Rp${p.priceNormal.toLocaleString('id-ID')}</div>
+          <div class="pkg-price-promo">Rp${p.pricePromo.toLocaleString('id-ID')}</div>
+        </div>
+        ${p.bonus ? `<div class="pkg-bonus">&#127873; ${p.bonus}</div>` : ''}
+        <div class="pkg-status">${p.status==='ready'?'&#9679; Ready Stock':'&#9679; On PO'}</div>
+        <button class="btn-pkg-add" onclick="addToCart('${p.id}','${p.name}',${p.pricePromo},'img/fd-001-ayam-taichan.png','Paket')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  `).join('');
+  observeFadeUp();
+}
 
-        suggest.innerHTML = data.value.slice(0, 10).map(c =>
-          `<div class="kota-suggest-item" onclick="pilihKota('${c.id}','${c.name}, ${c.province}')">
-            ${c.name}, <span style="opacity:.6">${c.province}</span>
-          </div>`
-        ).join('');
-        suggest.style.display = 'block';
-      } catch(e) {
-        suggest.style.display = 'none';
-      }
-    }, 400);
+// =============================================
+// HERO SLIDER
+// =============================================
+let heroIdx = 0;
+const heroTotal = 5;
+let heroTimer;
+
+(function initHeroDots() {
+  const dots = document.getElementById('heroDots');
+  for (let i = 0; i < heroTotal; i++) {
+    const d = document.createElement('button');
+    d.className = 'hero-dot' + (i===0?' active':'');
+    d.onclick = () => goHero(i);
+    dots.appendChild(d);
   }
+  heroTimer = setInterval(() => goHero(heroIdx+1), 4000);
+})();
 
-  function pilihKota(id, nama) {
-    document.getElementById('f-kota').value = nama;
-    document.getElementById('f-kota-id').value = id;
-    document.getElementById('kotaSuggest').style.display = 'none';
-    selectedOngkir = null;
-    document.getElementById('ongkirResult').style.display = 'none';
-  }
+function goHero(idx) {
+  heroIdx = (idx+heroTotal)%heroTotal;
+  document.getElementById('heroSlides').style.transform = `translateX(-${heroIdx*100}%)`;
+  document.querySelectorAll('.hero-dot').forEach((d,i) => d.classList.toggle('active', i===heroIdx));
+  clearInterval(heroTimer);
+  heroTimer = setInterval(() => goHero(heroIdx+1), 4000);
+}
+function slideHero(dir) { goHero(heroIdx+dir); }
 
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.oform-group')) {
-      document.getElementById('kotaSuggest').style.display = 'none';
-    }
-  });
+// =============================================
+// CART TOGGLE
+// =============================================
+function toggleCart() {
+  document.getElementById('cartPanel').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
 
-  async function cekOngkir() {
-    const kotaId = document.getElementById('f-kota-id').value;
-    const kurir  = document.getElementById('f-kurir').value;
-    const result = document.getElementById('ongkirResult');
-    const btn    = document.getElementById('btnCekOngkir');
+// =============================================
+// MOBILE MENU
+// =============================================
+function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+function closeMenu()  { document.getElementById('mobileMenu').classList.remove('open'); }
 
-    if (!kotaId) {
-      result.innerHTML = '<p style="color:#ffcfc4;font-size:13px;">Pilih kota dari daftar saran yang muncul saat mengetik.</p>';
-      result.style.display = 'block';
-      return;
-    }
+// =============================================
+// CATEGORY NAV SCROLL
+// =============================================
+function scrollToSection(id, btn) {
+  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).scrollIntoView({ behavior:'smooth', block:'start' });
+}
 
-    const totalItem = parseInt(document.getElementById('oSumItem').textContent) || 1;
-    const weight = Math.max(totalItem * 100, 1000);
+// =============================================
+// FADE UP ANIMATION
+// =============================================
+function observeFadeUp() {
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }});
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el => obs.observe(el));
+}
 
-    btn.disabled = true;
-    btn.textContent = 'Mengecek...';
-    result.innerHTML = '<p style="color:rgba(255,255,255,.6);font-size:13px;">Memuat data ongkir...</p>';
-    result.style.display = 'block';
-    selectedOngkir = null;
-
-    try {
-      const res = await fetch(ONGKIR_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'cost',
-          params: { origin: ORIGIN_ID, destination: kotaId, weight, courier: kurir }
-        })
-      });
-      const data = await res.json();
-      if (data.code != 200 || !data.value || !data.value.length) {
-        result.innerHTML = '<p style="color:#ffcfc4;font-size:13px;">Layanan tidak tersedia. Coba kurir lain.</p>';
-        return;
-      }
-      result.innerHTML = `
-        <p style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;">Pilih layanan:</p>
-        <div class="ongkir-list">
-          ${data.value.map(c => `
-            <div class="ongkir-item" onclick="pilihLayanan(this,'${kurir.toUpperCase()} ${c.service}','${c.cost}','${c.etd}')">
-              <div class="ongkir-item-left">
-                <span class="ongkir-service">${kurir.toUpperCase()} ${c.service}</span>
-                <span class="ongkir-desc">${c.description || ''}</span>
-                <span class="ongkir-etd">Estimasi: ${c.etd} hari</span>
-              </div>
-              <span class="ongkir-price">Rp${parseInt(c.cost).toLocaleString('id-ID')}</span>
-            </div>`).join('')}
-        </div>`;
-    } catch(e) {
-      result.innerHTML = '<p style="color:#ffcfc4;font-size:13px;">Gagal mengambil data. Coba lagi.</p>';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Cek Ongkir';
-    }
-  }
-
-  function pilihLayanan(el, service, price, etd) {
-    document.querySelectorAll('.ongkir-item').forEach(i => i.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedOngkir = { service, price: parseInt(price), etd };
-  }
-
-  // ============================================================
-  // ORDER FORM
-  // ============================================================
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHmpVlO6WS8ruer3dt4oWzXmHS8Utudac7xVRyLTA1_7DBHA973uzavcyEI1f-B0_V/exec';
-  const WA_NUMBER = '6281578427171';
-
-  // Ubah qty item
-  function chQty(btn, delta) {
-    const wrap = btn.closest('.oqty');
-    const inp  = wrap.querySelector('.oqty-val');
-    const item = btn.closest('[data-price]');
-    let val = parseInt(inp.value) + delta;
-    if (val < 0) val = 0;
-    inp.value = val;
-    if (item) item.classList.toggle('active', val > 0);
-    updateSummary();
-  }
-
-  // Hitung & update summary
-  function updateSummary() {
-    let totalItem = 0, totalHarga = 0;
-    document.querySelectorAll('[data-price]').forEach(el => {
-      const qty   = parseInt(el.querySelector('.oqty-val').value) || 0;
-      const price = parseInt(el.dataset.price) || 0;
-      totalItem  += qty;
-      totalHarga += qty * price;
-    });
-    document.getElementById('oSumItem').textContent  = totalItem + ' item';
-    document.getElementById('oSumHarga').textContent = 'Rp' + totalHarga.toLocaleString('id-ID');
-  }
-
-  // Build pesan WA
-  function buildWAMessage(data) {
-    const lines = ['Halo SA.TOEAN, saya ingin order:', ''];
-    lines.push('Nama   : ' + data.nama);
-    lines.push('HP     : ' + data.hp);
-    lines.push('Alamat : ' + data.alamat);
-    lines.push('');
-    lines.push('--- PESANAN ---');
-
-    const menuLabels = {
-      ayam_taichan:           'Ayam Taichan (Rp16.500)',
-      tongkol_sambal_matah:   'Tongkol Sambal Matah (Rp18.000)',
-      oseng_bawang_teri_medan:'Oseng Bawang Teri Medan (Rp16.500)',
-      cumi_asin_lombok_ijo:   'Cumi Asin Lombok Ijo (Rp18.000)',
-      sate_lilit_ayam:        'Sate Lilit Ayam (Rp18.000)',
-      kering_tempe_teri_kacang:'Kering Tempe Teri Kacang (Rp18.000)',
-      cah_tauge_kulit_ayam:   'Cah Tauge Kulit Ayam (Rp16.500)',
-      tumis_brokoli_ayam:     'Tumis Brokoli Ayam (Rp16.500)',
-      pepes_telur_jamur:      'Pepes Telur Jamur (Rp16.500)',
-      sambal_matah:           'Sambal Matah (Rp4.000)',
-      paket_a:                'Paket Bersa.toe A (Rp145.000)',
-      paket_b:                'Paket Bersa.toe B (Rp80.000)',
-      paket_c:                'Paket Bersa.toe C (Rp50.000)'
-    };
-
-    let adaMenu = false;
-    Object.keys(menuLabels).forEach(key => {
-      const qty = data[key] || 0;
-      if (qty > 0) {
-        lines.push(qty + 'x ' + menuLabels[key]);
-        adaMenu = true;
-      }
-    });
-
-    if (!adaMenu) lines.push('(belum ada menu dipilih)');
-    lines.push('');
-    lines.push('Total  : ' + data.total_item + ' item - Rp' + parseInt(data.total_harga).toLocaleString('id-ID'));
-    if (selectedOngkir) {
-      lines.push('Ongkir : ' + selectedOngkir.service + ' - Rp' + selectedOngkir.price.toLocaleString('id-ID') + ' (est. ' + selectedOngkir.etd + ' hari)');
-      const grandTotal = parseInt(data.total_harga) + selectedOngkir.price;
-      lines.push('Total Bayar: Rp' + grandTotal.toLocaleString('id-ID'));
-    }
-    if (data.catatan && data.catatan !== '-') lines.push('Catatan: ' + data.catatan);
-    lines.push('');
-    lines.push('Mohon konfirmasi ketersediaan dan proses pemesanannya. Terima kasih!');
-    return lines.join('\n');
-  }
-
-  // Submit order
-  function submitOrder() {
-    const nama    = document.getElementById('f-nama').value.trim();
-    const hp      = document.getElementById('f-hp').value.trim();
-    const alamat  = document.getElementById('f-alamat').value.trim();
-    const catatan = document.getElementById('f-catatan').value.trim();
-    const errEl   = document.getElementById('oFormError');
-
-    // Validasi
-    errEl.style.display = 'none';
-    if (!nama)   { showErr('Nama lengkap wajib diisi.'); return; }
-    if (!hp)     { showErr('Nomor HP / WhatsApp wajib diisi.'); return; }
-    if (!alamat) { showErr('Alamat / kecamatan wajib diisi.'); return; }
-
-    // Kumpulkan qty semua item
-    const payload = { nama, hp, alamat, catatan: catatan || '-' };
-    let totalItem = 0, totalHarga = 0;
-
-    document.querySelectorAll('[data-price]').forEach(el => {
-      const key   = el.dataset.key;
-      const qty   = parseInt(el.querySelector('.oqty-val').value) || 0;
-      const price = parseInt(el.dataset.price) || 0;
-      payload[key]  = qty;
-      totalItem    += qty;
-      totalHarga   += qty * price;
-    });
-
-    if (totalItem === 0) { showErr('Pilih minimal 1 menu atau paket terlebih dahulu.'); return; }
-
-    payload.total_item  = totalItem;
-    payload.total_harga = totalHarga;
-
-    // Disable tombol
-    const btn = document.getElementById('oBtnSubmit');
-    btn.disabled = true;
-    btn.textContent = 'Mengirim...';
-
-    // Kirim ke Google Sheet (no-cors, fire and forget)
-    fetch(APPS_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    }).catch(() => {});
-
-    // Buka WA (tidak tunggu fetch selesai supaya tidak diblokir browser)
-    setTimeout(() => {
-      const msg = buildWAMessage(payload);
-      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
-      btn.disabled = false;
-      btn.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> KIRIM ORDER VIA WHATSAPP';
-    }, 400);
-  }
-
-  // Auto-select item dan scroll ke form
-  function orderItem(key) {
-    // Set qty item yang dipilih jadi 1 jika masih 0
-    var el = document.querySelector('[data-key="' + key + '"]');
-    if (el) {
-      var inp = el.querySelector('.oqty-val');
-      if (parseInt(inp.value) === 0) {
-        inp.value = 1;
-        el.classList.add('active');
-        updateSummary();
-      }
-    }
-    // Scroll ke form
-    document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    // Fokus ke field nama setelah scroll
-    setTimeout(function() {
-      var nama = document.getElementById('f-nama');
-      if (nama && !nama.value) nama.focus();
-    }, 700);
-  }
-
-  function showErr(msg) {
-    const el = document.getElementById('oFormError');
-    el.textContent = msg;
-    el.style.display = 'block';
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+// =============================================
+// INIT
+// =============================================
+renderFood();
+renderBeverage();
+renderPackages();
+observeFadeUp();
 </script>
-
-<style>
-  /* CEK ONGKIR */
-  .kota-suggest { position: absolute; z-index: 100; background: #3d2b1f; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; max-height: 200px; overflow-y: auto; width: 100%; margin-top: 4px; }
-  .kota-suggest-item { padding: 10px 14px; font-size: 13px; color: #fff; cursor: pointer; transition: background .2s; }
-  .kota-suggest-item:hover { background: rgba(196,149,106,.2); }
-  .oform-group { position: relative; }
-  .btn-cek-ongkir { background: var(--gold); color: #fff; border: none; border-radius: 50px; padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .3s, transform .3s; font-family: inherit; }
-  .btn-cek-ongkir:hover { background: #a87d55; transform: translateY(-2px); }
-  .btn-cek-ongkir:disabled { background: rgba(255,255,255,.2); cursor: not-allowed; transform: none; }
-  .ongkir-list { display: flex; flex-direction: column; gap: 8px; }
-  .ongkir-item { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color .3s, background .3s; }
-  .ongkir-item:hover, .ongkir-item.selected { border-color: var(--gold); background: rgba(196,149,106,.12); }
-  .ongkir-item-left { display: flex; flex-direction: column; gap: 2px; }
-  .ongkir-service { font-size: 13px; font-weight: 700; color: #fff; }
-  .ongkir-desc { font-size: 11px; color: rgba(255,255,255,.6); }
-  .ongkir-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
-  .ongkir-etd { font-size: 11px; color: rgba(255,255,255,.5); text-align: right; }
-  select#f-kurir { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 14px; font-family: inherit; outline: none; width: 100%; cursor: pointer; }
-  select#f-kurir option { background: #5C4033; color: #fff; }
-
-
-  .oform { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 36px 32px; max-width: 860px; margin: 0 auto; }
-  .oform-section { margin-bottom: 32px; }
-  .oform-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
-  .oform-sub { font-size: 12px; color: rgba(255,255,255,.5); margin-bottom: 16px; }
-  .oform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .oform-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-  .oform-group label { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: rgba(255,255,255,.7); text-transform: uppercase; }
-  .oform-group input, .oform-group textarea { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 14px; font-family: inherit; outline: none; transition: border-color .3s; width: 100%; }
-  .oform-group input::placeholder, .oform-group textarea::placeholder { color: rgba(255,255,255,.35); }
-  .oform-group input:focus, .oform-group textarea:focus { border-color: #C4956A; }
-  .oform-group textarea { resize: vertical; }
-  .omenu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .omenu-item { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; overflow: hidden; transition: border-color .3s, background .3s; }
-  .omenu-item.active { border-color: #C4956A; background: rgba(196,149,106,.12); }
-  .omenu-item img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-  .omenu-info { padding: 8px 10px 4px; }
-  .omenu-name { display: block; font-size: 12px; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 2px; }
-  .omenu-price { display: block; font-size: 11px; color: #C4956A; font-weight: 700; }
-  .opaket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .opaket-item { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: border-color .3s, background .3s; }
-  .opaket-item.active { border-color: #C4956A; background: rgba(196,149,106,.12); }
-  .opaket-name { display: block; font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: #C4956A; margin-bottom: 4px; }
-  .opaket-desc { display: block; font-size: 11px; color: rgba(255,255,255,.65); margin-bottom: 6px; line-height: 1.5; }
-  .opaket-price { display: block; font-size: 1.1rem; font-weight: 700; color: #fff; }
-  .oqty { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; }
-  .oqty button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .3s; line-height: 1; }
-  .oqty button:hover { background: #C4956A; border-color: #C4956A; }
-  .oqty-val { width: 36px; text-align: center; background: transparent; border: none; color: #fff; font-size: 15px; font-weight: 700; font-family: inherit; }
-  .oform-summary { background: rgba(0,0,0,.2); border-radius: 12px; padding: 16px 20px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .osum-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: rgba(255,255,255,.75); }
-  .osum-total { font-size: 1.2rem; font-weight: 700; color: #fff; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.1); margin-top: 4px; }
-  .osum-total span:last-child { color: #C4956A; font-family: 'Playfair Display', serif; }
-  .obtn-submit { width: 100%; padding: 16px; border-radius: 50px; background: #25D366; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .05em; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; border: none; font-family: inherit; transition: background .3s, transform .3s, box-shadow .3s; }
-  .obtn-submit:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.4); }
-  .obtn-submit:disabled { background: rgba(255,255,255,.2); cursor: not-allowed; transform: none; box-shadow: none; }
-  @media (max-width: 700px) { .oform { padding: 24px 16px; } .oform-row { grid-template-columns: 1fr; } .omenu-grid { grid-template-columns: repeat(2, 1fr); } .opaket-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 400px) { .omenu-grid { grid-template-columns: 1fr; } }
-</style>
-
 </body>
 </html>
