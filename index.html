@@ -876,35 +876,6 @@
         </div>
       </div>
 
-      <!-- CEK ONGKIR - hidden sementara -->
-      <div class="oform-section" style="display:none;">
-        <h3 class="oform-title">Cek Ongkir</h3>
-        <p class="oform-sub">Pilih kota tujuan dan kurir untuk estimasi ongkos kirim dari Surabaya</p>
-        <div class="oform-row">
-          <div class="oform-group">
-            <label for="f-kota">Kota Tujuan *</label>
-            <input type="text" id="f-kota" placeholder="Ketik nama kota..." oninput="searchKota(this.value)" autocomplete="off" />
-            <div id="kotaSuggest" class="kota-suggest" style="display:none;"></div>
-            <input type="hidden" id="f-kota-id" />
-          </div>
-          <div class="oform-group">
-            <label for="f-kurir">Kurir</label>
-            <select id="f-kurir">
-              <option value="jne">JNE</option>
-              <option value="jnt">J&T Express</option>
-              <option value="pos">POS Indonesia</option>
-              <option value="tiki">TIKI</option>
-              <option value="sicepat">SiCepat</option>
-              <option value="anteraja">Anteraja</option>
-            </select>
-          </div>
-        </div>
-        <button type="button" class="btn-cek-ongkir" id="btnCekOngkir" onclick="cekOngkir()">
-          Cek Ongkir
-        </button>
-        <div id="ongkirResult" style="display:none;margin-top:16px;"></div>
-      </div>
-
       <!-- MENU SATUAN -->
       <div class="oform-section">
         <h3 class="oform-title">Pilih Menu Satuan</h3>
@@ -1138,130 +1109,6 @@
   heroTimer = setInterval(function() { goHero(heroIdx + 1); }, 3500);
 
   // ============================================================
-  // CEK ONGKIR - Binderbyte
-  // ============================================================
-  const ONGKIR_URL = '/.netlify/functions/ongkir';
-  const ORIGIN_ID  = '498'; // Surabaya
-  var selectedOngkir = null;
-  var searchTimer;
-  var allCities = [];
-
-  async function loadAllCities() {
-    // Tidak perlu pre-load, search dilakukan saat user ketik
-  }
-  loadAllCities();
-
-  function searchKota(val) {
-    clearTimeout(searchTimer);
-    const suggest = document.getElementById('kotaSuggest');
-    if (val.length < 2) { suggest.style.display = 'none'; return; }
-
-    suggest.innerHTML = '<div class="kota-suggest-item">Mencari...</div>';
-    suggest.style.display = 'block';
-
-    searchTimer = setTimeout(async () => {
-      try {
-        const res = await fetch(ONGKIR_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'search', params: { keyword: val } })
-        });
-        const data = await res.json();
-
-        if (!data.value || data.value.length === 0) {
-          suggest.innerHTML = '<div class="kota-suggest-item" style="opacity:.6">Kota tidak ditemukan</div>';
-          return;
-        }
-
-        suggest.innerHTML = data.value.slice(0, 10).map(c =>
-          `<div class="kota-suggest-item" onclick="pilihKota('${c.id}','${c.name}, ${c.province}')">
-            ${c.name}, <span style="opacity:.6">${c.province}</span>
-          </div>`
-        ).join('');
-        suggest.style.display = 'block';
-      } catch(e) {
-        suggest.style.display = 'none';
-      }
-    }, 400);
-  }
-
-  function pilihKota(id, nama) {
-    document.getElementById('f-kota').value = nama;
-    document.getElementById('f-kota-id').value = id;
-    document.getElementById('kotaSuggest').style.display = 'none';
-    selectedOngkir = null;
-    document.getElementById('ongkirResult').style.display = 'none';
-  }
-
-  document.addEventListener('click', function(e) {
-    if (!e.target.closest('.oform-group')) {
-      document.getElementById('kotaSuggest').style.display = 'none';
-    }
-  });
-
-  async function cekOngkir() {
-    const kotaId = document.getElementById('f-kota-id').value;
-    const kurir  = document.getElementById('f-kurir').value;
-    const result = document.getElementById('ongkirResult');
-    const btn    = document.getElementById('btnCekOngkir');
-
-    if (!kotaId) {
-      result.innerHTML = '<p style="color:#ffcfc4;font-size:13px;">Pilih kota dari daftar saran yang muncul saat mengetik.</p>';
-      result.style.display = 'block';
-      return;
-    }
-
-    const totalItem = parseInt(document.getElementById('oSumItem').textContent) || 1;
-    const weight = Math.max(totalItem * 100, 1000);
-
-    btn.disabled = true;
-    btn.textContent = 'Mengecek...';
-    result.innerHTML = '<p style="color:rgba(255,255,255,.6);font-size:13px;">Memuat data ongkir...</p>';
-    result.style.display = 'block';
-    selectedOngkir = null;
-
-    try {
-      const res = await fetch(ONGKIR_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'cost',
-          params: { origin: ORIGIN_ID, destination: kotaId, weight, courier: kurir }
-        })
-      });
-      const data = await res.json();
-      if (data.code != 200 || !data.value || !data.value.length) {
-        result.innerHTML = '<p style="color:#ffcfc4;font-size:13px;">Layanan tidak tersedia. Coba kurir lain.</p>';
-        return;
-      }
-      result.innerHTML = `
-        <p style="font-size:12px;color:rgba(255,255,255,.6);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;">Pilih layanan:</p>
-        <div class="ongkir-list">
-          ${data.value.map(c => `
-            <div class="ongkir-item" onclick="pilihLayanan(this,'${kurir.toUpperCase()} ${c.service}','${c.cost}','${c.etd}')">
-              <div class="ongkir-item-left">
-                <span class="ongkir-service">${kurir.toUpperCase()} ${c.service}</span>
-                <span class="ongkir-desc">${c.description || ''}</span>
-                <span class="ongkir-etd">Estimasi: ${c.etd} hari</span>
-              </div>
-              <span class="ongkir-price">Rp${parseInt(c.cost).toLocaleString('id-ID')}</span>
-            </div>`).join('')}
-        </div>`;
-    } catch(e) {
-      result.innerHTML = '<p style="color:#ffcfc4;font-size:13px;">Gagal mengambil data. Coba lagi.</p>';
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Cek Ongkir';
-    }
-  }
-
-  function pilihLayanan(el, service, price, etd) {
-    document.querySelectorAll('.ongkir-item').forEach(i => i.classList.remove('selected'));
-    el.classList.add('selected');
-    selectedOngkir = { service, price: parseInt(price), etd };
-  }
-
-  // ============================================================
   // ORDER FORM
   // ============================================================
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHmpVlO6WS8ruer3dt4oWzXmHS8Utudac7xVRyLTA1_7DBHA973uzavcyEI1f-B0_V/exec';
@@ -1329,11 +1176,6 @@
     if (!adaMenu) lines.push('(belum ada menu dipilih)');
     lines.push('');
     lines.push('Total  : ' + data.total_item + ' item - Rp' + parseInt(data.total_harga).toLocaleString('id-ID'));
-    if (selectedOngkir) {
-      lines.push('Ongkir : ' + selectedOngkir.service + ' - Rp' + selectedOngkir.price.toLocaleString('id-ID') + ' (est. ' + selectedOngkir.etd + ' hari)');
-      const grandTotal = parseInt(data.total_harga) + selectedOngkir.price;
-      lines.push('Total Bayar: Rp' + grandTotal.toLocaleString('id-ID'));
-    }
     if (data.catatan && data.catatan !== '-') lines.push('Catatan: ' + data.catatan);
     lines.push('');
     lines.push('Mohon konfirmasi ketersediaan dan proses pemesanannya. Terima kasih!');
@@ -1424,26 +1266,6 @@
 </script>
 
 <style>
-  /* CEK ONGKIR */
-  .kota-suggest { position: absolute; z-index: 100; background: #3d2b1f; border: 1px solid rgba(255,255,255,.2); border-radius: 10px; max-height: 200px; overflow-y: auto; width: 100%; margin-top: 4px; }
-  .kota-suggest-item { padding: 10px 14px; font-size: 13px; color: #fff; cursor: pointer; transition: background .2s; }
-  .kota-suggest-item:hover { background: rgba(196,149,106,.2); }
-  .oform-group { position: relative; }
-  .btn-cek-ongkir { background: var(--gold); color: #fff; border: none; border-radius: 50px; padding: 12px 28px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .3s, transform .3s; font-family: inherit; }
-  .btn-cek-ongkir:hover { background: #a87d55; transform: translateY(-2px); }
-  .btn-cek-ongkir:disabled { background: rgba(255,255,255,.2); cursor: not-allowed; transform: none; }
-  .ongkir-list { display: flex; flex-direction: column; gap: 8px; }
-  .ongkir-item { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: border-color .3s, background .3s; }
-  .ongkir-item:hover, .ongkir-item.selected { border-color: var(--gold); background: rgba(196,149,106,.12); }
-  .ongkir-item-left { display: flex; flex-direction: column; gap: 2px; }
-  .ongkir-service { font-size: 13px; font-weight: 700; color: #fff; }
-  .ongkir-desc { font-size: 11px; color: rgba(255,255,255,.6); }
-  .ongkir-price { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
-  .ongkir-etd { font-size: 11px; color: rgba(255,255,255,.5); text-align: right; }
-  select#f-kurir { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 14px; font-family: inherit; outline: none; width: 100%; cursor: pointer; }
-  select#f-kurir option { background: #5C4033; color: #fff; }
-
-
   .oform { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 36px 32px; max-width: 860px; margin: 0 auto; }
   .oform-section { margin-bottom: 32px; }
   .oform-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
