@@ -239,7 +239,20 @@
     }
     .btn-add:hover { background: var(--gold); transform: scale(1.1); }
 
-    /* ===== BEVERAGE CARD ===== */
+    /* ===== BEVERAGE GRID ===== */
+    .bev-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) {
+      .bev-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (max-width: 400px) {
+      .bev-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== BEVERAGE SIZE ROW FIX ===== */
     .bev-card {
       background: var(--white); border-radius: var(--radius-lg);
       overflow: hidden; border: 1px solid var(--linen2);
@@ -256,18 +269,18 @@
     .bev-sizes { display: flex; flex-direction: column; gap: 8px; }
     .bev-size-row {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; border-radius: 10px;
+      padding: 10px 12px; border-radius: 10px;
       border: 1.5px solid var(--linen2); cursor: pointer;
-      transition: var(--trans);
+      transition: var(--trans); gap: 6px;
     }
     .bev-size-row:hover { border-color: var(--gold); background: rgba(200,146,58,.04); }
-    .bev-size-label { font-size: 13px; font-weight: 500; color: var(--black); }
-    .bev-size-price { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600; color: var(--black); }
+    .bev-size-label { font-size: 12px; font-weight: 500; color: var(--black); flex-shrink: 0; }
+    .bev-size-price { font-family: 'Cormorant Garamond', serif; font-size: .95rem; font-weight: 600; color: var(--black); flex: 1; text-align: center; }
     .bev-size-add {
-      width: 28px; height: 28px; border-radius: 50%;
+      width: 26px; height: 26px; border-radius: 50%;
       background: var(--black); color: var(--white);
       display: flex; align-items: center; justify-content: center;
-      font-size: 16px; border: none; cursor: pointer; transition: var(--trans); flex-shrink: 0;
+      font-size: 15px; border: none; cursor: pointer; transition: var(--trans); flex-shrink: 0;
     }
     .bev-size-add:hover { background: var(--gold); }
 
@@ -539,7 +552,7 @@
       <h2>Minuman SA.TOEAN</h2>
       <p>Tersedia dalam berbagai ukuran — untuk dinikmati sendiri atau berbagi.</p>
     </div>
-    <div class="products-grid" id="bevGrid" style="grid-template-columns:repeat(3,1fr);"></div>
+    <div id="bevGrid" class="bev-grid"></div>
   </div>
 </section>
 
