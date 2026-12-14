@@ -1503,6 +1503,13 @@
     }, 400);
   }
 
+  function updateBeveragePrice(select) {
+    const option = select.options[select.selectedIndex];
+    const price = parseInt(option.dataset.price, 10) || 0;
+    const priceEl = select.closest('.product-body').querySelector('.product-price');
+    priceEl.textContent = 'Rp' + price.toLocaleString('id-ID');
+  }
+
   // Pilih ukuran minuman dan arahkan ke baris pesanan yang sesuai.
   function orderBeverage(productId, button) {
     const card = button.closest('.product-card');
