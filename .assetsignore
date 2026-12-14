@@ -1,0 +1,5 @@
+.*
+netlify/
+netlify.toml
+README*
+wrangler.jsonc
