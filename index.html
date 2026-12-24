@@ -12,15 +12,15 @@
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:       #FDFAF5;
-      --bg2:      #F5F0E6;
+      --bg:       #FFFFFF;
+      --bg2:      #FFFFFF;
       --black:    #1C1C1C;
       --black2:   #2D2D2D;
       --gold:     #C8923A;
       --gold-lt:  #E0A84E;
       --gold-dk:  #A87530;
-      --linen:    #F0EBE1;
-      --linen2:   #E8E0D4;
+      --linen:    #F5F5F5;
+      --linen2:   #EBEBEB;
       --white:    #FFFFFF;
       --text:     #2D2D2D;
       --text-lt:  #7A6E65;
@@ -120,7 +120,7 @@
     /* ===== HERO ===== */
     #hero {
       padding-top: 68px; min-height: 100svh;
-      background: #F5F0E6; position: relative; overflow: hidden;
+      background: #FFFFFF; position: relative; overflow: hidden;
       display: flex; align-items: center;
     }
     .hero-bg {
@@ -145,10 +145,10 @@
     .hero-desc { font-size: 15px; color: var(--text-lt); line-height: 1.8; margin-bottom: 40px; max-width: 400px; }
     .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-visual { position: relative; }
-    .hero-slider { border-radius: var(--radius-lg); overflow: hidden; position: relative; }
+    .hero-slider { border-radius: var(--radius-lg); overflow: hidden; position: relative; background: #f5f5f5; }
     .hero-slides { display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1); }
     .hero-slide { min-width: 100%; }
-    .hero-slide img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .hero-slide img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center; display: block; }
     .hero-nav {
       position: absolute; top: 50%; transform: translateY(-50%);
       display: flex; justify-content: space-between;
@@ -287,7 +287,7 @@
     .bev-size-add:hover { background: var(--gold); }
 
     /* ===== PACKAGE SECTION ===== */
-    #packages { background: #EDE8DC; }
+    #packages { background: #FFFFFF; }
     #packages .section-header h2 { color: var(--black); }
     #packages .section-header p { color: var(--text-lt); }
     #packages .label { color: var(--gold); }
@@ -397,7 +397,7 @@
     .btn-checkout:hover { background: #1db954; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
 
     /* ===== WHY ===== */
-    #why { background: var(--linen); }
+    #why { background: #F8F8F8; }
     .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
     .why-card { padding: 32px 24px; }
     .why-icon {
@@ -409,7 +409,7 @@
     .why-card p { font-size: 13px; color: var(--text-lt); line-height: 1.7; }
 
     /* ===== FOOTER ===== */
-    footer { background: #EDE8DC; color: var(--text-lt); padding: 56px 0 32px; }
+    footer { background: #F5F5F5; color: var(--text-lt); padding: 56px 0 32px; }
     .footer-inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
     .footer-brand .logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 700; color: var(--black); margin-bottom: 8px; }
     .footer-brand .tagline { font-style: italic; color: var(--gold); font-size: 13px; margin-bottom: 16px; }
@@ -546,7 +546,7 @@
 </section>
 
 <!-- ===== BEVERAGE SECTION ===== -->
-<section id="beverage" style="background:var(--linen);">
+<section id="beverage">
   <div class="container">
     <div class="section-header fade-up">
       <p class="label">Ready To Drink</p>
