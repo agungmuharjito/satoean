@@ -292,7 +292,10 @@
     #packages .section-header h2 { color: var(--black); }
     #packages .section-header p { color: var(--text-lt); }
     #packages .label { color: var(--gold); }
-    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    @media (max-width: 1024px) { .pkg-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 768px)  { .pkg-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+    @media (max-width: 480px)  { .pkg-grid { grid-template-columns: 1fr; } }
     .pkg-card {
       border-radius: var(--radius-lg); overflow: hidden;
       border: 1px solid rgba(255,255,255,.1);
@@ -498,7 +501,7 @@
       <div class="hero-stats">
         <div class="hero-stat"><div class="n" id="heroFoodCount">16</div><div class="l">Menu Food</div></div>
         <div class="hero-stat"><div class="n">7</div><div class="l">Menu Minuman</div></div>
-        <div class="hero-stat"><div class="n">3</div><div class="l">Paket Hemat</div></div>
+        <div class="hero-stat"><div class="n">10</div><div class="l">Paket & Hampers</div></div>
       </div>
     </div>
     <div class="hero-visual fade-up" style="transition-delay:.15s">
@@ -762,26 +765,78 @@ const BEVERAGE = [
 ];
 
 const PACKAGES = [
+  // ── FOOD BERSATOE ──────────────────────────────
   {
     id:'pk-001', name:'BERSA.TOE A',
     isi:'9 menu lengkap — semua rasa SA.TOEAN dalam satu paket.',
     priceNormal:155000, pricePromo:145000,
     bonus:'FREE Thermal Bag',
-    img:null, status:'ready'
+    img:'img/pk-food-bersatoe.jpg', status:'ready'
   },
   {
     id:'pk-002', name:'BERSA.TOE B',
     isi:'3 Protein + 2 Sayur pilihan terbaik SA.TOEAN.',
     priceNormal:87000, pricePromo:80000,
     bonus:null,
-    img:null, status:'ready'
+    img:'img/pk-food-bersatoe.jpg', status:'ready'
   },
   {
     id:'pk-003', name:'BERSA.TOE C',
     isi:'2 Protein + 1 Sayur — cocok untuk yang baru mau coba.',
     priceNormal:53000, pricePromo:50000,
     bonus:null,
-    img:null, status:'ready'
+    img:'img/pk-food-bersatoe.jpg', status:'ready'
+  },
+  // ── HAMPERS NATAL FOOD ─────────────────────────
+  {
+    id:'pk-natal-food', name:'Hampers SA.TOEAN Food',
+    isi:'Menyesuaikan — dikemas dalam packaging Natal eksklusif.',
+    priceNormal:null, pricePromo:65000,
+    bonus:null,
+    img:'img/pk-natal-food.jpg', status:'opo'
+  },
+  // ── HAMPERS NATAL BEVERAGE ─────────────────────
+  {
+    id:'pk-natal-komix', name:'Hampers SA.TOEAN Komix',
+    isi:'Mix Suka Suka — pilih varian favoritmu sendiri.',
+    priceNormal:null, pricePromo:25000,
+    bonus:null,
+    img:'img/pk-natal-komix.jpg', status:'opo'
+  },
+  {
+    id:'pk-natal-koti', name:'Hampers SA.TOEAN Koti',
+    isi:'Kopi Susu + Matcha / Milktea — duo sempurna dalam satu kemasan.',
+    priceNormal:null, pricePromo:34000,
+    bonus:null,
+    img:'img/pk-natal-koti.jpg', status:'opo'
+  },
+  {
+    id:'pk-natal-duo-gemoy', name:'Hampers SA.TOEAN Duo Gemoy',
+    isi:'Matcha + Milktea / 2 Matcha / 2 Milktea — menyesuaikan.',
+    priceNormal:null, pricePromo:35000,
+    bonus:null,
+    img:'img/pk-natal-duo-gemoy.jpg', status:'opo'
+  },
+  {
+    id:'pk-natal-kofi', name:'Hampers SA.TOEAN Kofi',
+    isi:'3 Kopi Susu All Varian dalam packaging Natal spesial.',
+    priceNormal:null, pricePromo:45000,
+    bonus:null,
+    img:'img/pk-natal-kofi.jpg', status:'opo'
+  },
+  {
+    id:'pk-natal-4in1', name:'Hampers SA.TOEAN 4in1',
+    isi:'Kopsus Aren + Pistachio + Butterscotch + Kopi Hitam.',
+    priceNormal:null, pricePromo:55000,
+    bonus:null,
+    img:'img/pk-natal-4in1.jpg', status:'opo'
+  },
+  {
+    id:'pk-natal-4slim', name:'Hampers SA.TOEAN 4 Slim',
+    isi:'4 Kopsus All Varian Bebas Mix — menyesuaikan.',
+    priceNormal:null, pricePromo:60000,
+    bonus:null,
+    img:'img/pk-natal-4slim.jpg', status:'opo'
   },
 ];
 
@@ -953,7 +1008,7 @@ function renderPackages() {
         <div class="pkg-name">${p.name}</div>
         <div class="pkg-isi">${p.isi}</div>
         <div class="pkg-price-wrap">
-          <div class="pkg-price-normal">Rp${p.priceNormal.toLocaleString('id-ID')}</div>
+          ${p.priceNormal ? `<div class="pkg-price-normal">Rp${p.priceNormal.toLocaleString('id-ID')}</div>` : ''}
           <div class="pkg-price-promo">Rp${p.pricePromo.toLocaleString('id-ID')}</div>
         </div>
         ${p.bonus ? `<div class="pkg-bonus">&#127873; ${p.bonus}</div>` : ''}
