@@ -148,7 +148,7 @@
     .hero-slider { border-radius: var(--radius-lg); overflow: hidden; position: relative; background: #f5f5f5; }
     .hero-slides { display: flex; transition: transform .6s cubic-bezier(.4,0,.2,1); }
     .hero-slide { min-width: 100%; }
-    .hero-slide img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center; display: block; }
+    .hero-slide img { width: 100%; aspect-ratio: 3/4; object-fit: contain; object-position: center; display: block; background: #f8f8f8; }
     .hero-nav {
       position: absolute; top: 50%; transform: translateY(-50%);
       display: flex; justify-content: space-between;
@@ -508,6 +508,8 @@
           <div class="hero-slide"><img src="img/hero-02-coffee-matcha-tea.jpg" alt="SA.TOEAN Coffee Matcha Milktea" /></div>
           <div class="hero-slide"><img src="img/hero-03-kopi-susu.jpg" alt="SA.TOEAN Kopi Susu" /></div>
           <div class="hero-slide"><img src="img/hero-05-produk-tangan.jpg" alt="SA.TOEAN Produk" /></div>
+          <div class="hero-slide"><img src="img/hero-06-milktea-literan.jpg" alt="SA.TOEAN Milk Tea All Sizes" /></div>
+          <div class="hero-slide"><img src="img/hero-07-matcha-literan.jpg" alt="SA.TOEAN Matcha All Sizes" /></div>
         </div>
         <div class="hero-nav">
           <button class="hero-nav-btn" onclick="slideHero(-1)">&#8249;</button>
@@ -970,7 +972,7 @@ function renderPackages() {
 // HERO SLIDER
 // =============================================
 let heroIdx = 0;
-const heroTotal = 4;
+const heroTotal = 6;
 let heroTimer;
 
 (function initHeroDots() {
