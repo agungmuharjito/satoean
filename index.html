@@ -292,7 +292,7 @@
     #packages .section-header h2 { color: var(--black); }
     #packages .section-header p { color: var(--text-lt); }
     #packages .label { color: var(--gold); }
-    .pkg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .pkg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     @media (max-width: 1024px) { .pkg-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 768px)  { .pkg-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
     @media (max-width: 480px)  { .pkg-grid { grid-template-columns: 1fr; } }
@@ -304,8 +304,9 @@
       transition: transform var(--trans), box-shadow var(--trans);
     }
     .pkg-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .pkg-img { aspect-ratio: 4/3; overflow: hidden; background: var(--linen); position: relative; }
-    .pkg-img img { width: 100%; height: 100%; object-fit: cover; }
+    .pkg-img { aspect-ratio: 3/4; overflow: hidden; background: var(--linen); position: relative; }
+    .pkg-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .pkg-card:hover .pkg-img img { transform: scale(1.04); }
     .pkg-img-placeholder {
       width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
       font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--text-lt);
